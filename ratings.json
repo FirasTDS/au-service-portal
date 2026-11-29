@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-11-28T03:00:29+00:00",
-  "total_ratings": 209,
+  "fetched_at": "2026-11-29T01:46:40+00:00",
+  "total_ratings": 211,
   "places": {
     "0933574279\nشاهين": {
       "avg": 4.33,
@@ -206,7 +206,7 @@
     },
     "https://www.instagram.com/m7_cafe_1?psln=Mzk3MnN5NTN6a25o\nM7": {
       "avg": 3.0,
-      "count": 2
+      "count": 3
     },
     "https://www.instagram.com/shahla_cafe?vrfl=MTNxcjl1bHl3NnNoNw==\nكافيه شهلا": {
       "avg": 3.67,
@@ -262,6 +262,10 @@
     },
     "0992381472\nغياث صهريج مي القدموس": {
       "avg": 1.0,
+      "count": 1
+    },
+    "0939746944\nمطعم العم": {
+      "avg": 5.0,
       "count": 1
     }
   }
