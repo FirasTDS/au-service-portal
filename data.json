@@ -335,6 +335,16 @@
       {
         "name": "كافيه شهلا",
         "phone": "0983153230"
+      },
+      {
+        "name": "MA donuts",
+        "phone": "0964683806",
+        "hours": {
+          "open": "15:00",
+          "close": "00:00"
+        },
+        "map_url": "https://maps.app.goo.gl/sR76kMDL2fEtU4VW8?g_st=ic",
+        "address": "حي القصور بعد مشفى الحياة ب300 متر بأتجاه السوق"
       }
     ],
     "supermarkets": [
@@ -1651,7 +1661,8 @@
     "5568d18113c48718eff216c50bf7c039fbf516c37ea52d5794772f77c82c9461": "approved",
     "429733db09909622033c40e3a10cdfebd242017bde3feeb098c30bc5a3a04703": "approved",
     "3a09f3ba5b771b7f36cfd95b8cb877c2db83e22d7eff05029c5f577e6e963a7c": "resolved",
-    "abeeb92a0e1240af5378f45a67fb69075cd6ff36764774e87da0cac959832e59": "resolved"
+    "abeeb92a0e1240af5378f45a67fb69075cd6ff36764774e87da0cac959832e59": "resolved",
+    "28186bd64d72ba4bef57a08a6aa1939bbc823bfea7d2f874f317df987bf22add": "approved"
   },
   "suggestion_status": {
     "4950b03e-1621-4ab6-8e59-2a60574289b7": {
@@ -1881,6 +1892,10 @@
     "31f6d6b9-b5db-419e-8899-5bbc8260820a": {
       "status": "approved",
       "updated": "2026-11-15"
+    },
+    "d93f53a1-2633-4f7d-8198-e6ad0602b9e1": {
+      "status": "approved",
+      "updated": "2026-12-02"
     }
   },
   "trash": [
