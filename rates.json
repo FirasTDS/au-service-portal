@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-02T05:07:58Z",
+  "fetched_at": "2026-12-03T05:48:56Z",
   "source": "sp-today.com",
   "city": "دمشق",
   "unit": "SYP_NEW",
   "rates": {
     "USD": {
-      "buy": 158.5,
-      "sell": 159.25
+      "buy": 155.5,
+      "sell": 156.25
     }
   }
 }
