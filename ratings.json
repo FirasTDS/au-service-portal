@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-04T10:29:10+00:00",
-  "total_ratings": 213,
+  "fetched_at": "2026-12-05T02:43:50+00:00",
+  "total_ratings": 214,
   "places": {
     "0933574279\nشاهين": {
       "avg": 4.33,
@@ -74,7 +74,7 @@
     },
     "0932083094\nمحمد معروف توصيل طلبات": {
       "avg": 5.0,
-      "count": 1
+      "count": 2
     },
     "0982501082\nالمجد": {
       "avg": 2.0,
