@@ -114,6 +114,15 @@ npx serve .
 4. سيصبح موقعك متاحاً فوراً على:
    `https://<your-username>.github.io/<repo-name>/`
 
+### التحقق قبل النشر:
+تشغّل هذه الأوامر من جذر المشروع:
+```bash
+npm run validate
+npm run test
+npm run check
+```
+تتحقق `validate` من صحة بيانات الدليل وملفات PWA، وتشغّل `test` اختبارات الانحدار، بينما ينفذ `check` جميع التحققات ويشغّل اختبار تجميع التقييمات الذاتي.
+
 ---
 
 ## 🔗 تدفق البيانات (Data Pipeline)

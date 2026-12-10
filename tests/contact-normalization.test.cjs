@@ -75,8 +75,9 @@ test('existing directory numbers remain supported and page scripts compile', () 
     const data = JSON.parse(read('data.json'));
     const items = [...Object.values(data.services).flat(), ...data.transport.flatMap(group => group.items), ...data.pharmacies_duty.schedule];
     for (const item of items) {
-        if (!item.phone && !item.link) { assert.ok((item.note || '').includes('الرقم غير متوفر'), item.name); continue; }
-        assert.equal(parse(item.phone || item.link).error, '', item.phone || item.link);
+        const contact = item.phone || item.link || item.website || item.rating_contact || item.map_url || '';
+        if (!contact) { assert.ok((item.note || '').includes('الرقم غير متوفر'), item.name); continue; }
+        assert.equal(parse(contact).error, '', contact);
     }
     for (const file of ['index.html', 'admin.html']) {
         for (const script of read(file).matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);

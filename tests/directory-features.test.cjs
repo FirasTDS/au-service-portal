@@ -290,6 +290,27 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
     const data = JSON.parse(read('data.json'));
     const pharmacies = data.services.pharmacies || [];
     const schedule = data.pharmacies_duty.schedule || [];
+    assert.equal(data.pharmacies_duty.month, 12);
+    assert.equal(data.pharmacies_duty.year, 2026);
+    assert.equal(schedule.length, 31);
+    assert.deepEqual(
+        schedule.find(item => item.date === '2026-12-10'),
+        {
+            date: '2026-12-10',
+            day: 'الخميس',
+            pharmacy: 'صيدلية رانية محمد',
+            phone: '0437555396',
+            display_phone: '043-7555396',
+            address: 'الشارع الرئيسي مقابل الكراج'
+        }
+    );
+    assert.ok(data.pharmacies_duty.working_hours);
+    assert.ok(data.pharmacies_duty.duty_hours);
+    const weekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    schedule.forEach((item, index) => {
+        assert.equal(item.date, `2026-12-${String(index + 1).padStart(2, '0')}`);
+        assert.equal(item.day, weekdays[new Date(`${item.date}T00:00:00Z`).getUTCDay()]);
+    });
     const names = new Set(schedule.map(item => item.pharmacy));
     assert.ok(pharmacies.length >= names.size);
     assert.equal(new Set(pharmacies.map(item => item.name)).size, pharmacies.length);
@@ -304,6 +325,7 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
     }
     const index = read('index.html');
     assert.ok(index.includes('list-pharmacies') && index.includes('صيدليات القدموس'));
+    assert.ok(index.includes('pharmacyHoursInfo') && index.includes('ساعات المناوبة'));
 });
 
 test('pharmacy suggestions map to the pharmacies directory, not emergency', () => {

@@ -19,17 +19,17 @@
     <meta name="theme-color" content="#0f4c42">
     <link rel="icon" type="image/png" href="Asset%201.png">
     <link rel="apple-touch-icon" href="Asset%201.png">
-    <script src="shared.js?v=75"></script>
+    <script src="shared.js?v=79"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=78">
-    <script src="portal-features.js?v=78"></script>
-    <script src="hours-editor.js?v=75"></script>
-    <script src="rates.js?v=78"></script>
-    <script src="ratings.js?v=75"></script>
-    <script src="reviews.js?v=76"></script>
-    <script src="submissions.js?v=75"></script>
+    <link rel="stylesheet" href="style.css?v=79">
+    <script src="portal-features.js?v=79"></script>
+    <script src="hours-editor.js?v=79"></script>
+    <script src="rates.js?v=79"></script>
+    <script src="ratings.js?v=79"></script>
+    <script src="reviews.js?v=79"></script>
+    <script src="submissions.js?v=79"></script>
 </head>
 <body>
 
@@ -745,6 +745,7 @@
       <div style="margin-bottom: 0.85rem;">
          <input type="search" id="pharmacySearchInput" class="form-input" aria-label="بحث في جدول الصيدليات" placeholder="🔍 ابحث باسم الصيدلية، اليوم، أو التاريخ..." oninput="filterPharmacyTable()" style="padding: 0.55rem 0.85rem; font-size: 0.825rem;">
       </div>
+      <p id="pharmacyHoursInfo" class="contact-note" hidden></p>
       <div id="pharmacyScheduleList" class="pharmacy-schedule-list" style="max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-left: 0.25rem;">
         <!-- Injected via JavaScript -->
       </div>
@@ -861,7 +862,7 @@
             pharmacies: [
                 { name: "صيدلية رائد غنام", phone: "0437557333", address: "طريق الثانوية" },
                 { name: "صيدلية راما دنيا", phone: "0949966150", address: "الأستراد شرق مشفى الحياة جانب مطعم شهد العسل" },
-                { name: "صيدلية غانيا ونوس", phone: "0437553176", address: "مدخل المشفى الوطني" },
+                { name: "صيدلية غاليا ونوس", phone: "0437553176", address: "مدخل المشفى الوطني" },
                 { name: "صيدلية ميليا برهوم", phone: "0437553099", address: "طريق مصياف - شرقي المقص" },
                 { name: "صيدلية زينب الدالي", phone: "0437553044", address: "طريق الجرد - حي القصور" },
                 { name: "صيدلية ديما حسن", phone: "0437553700", address: "جانب مدخل المشفى الوطني" },
@@ -1502,6 +1503,15 @@
 
         document.getElementById('pharmacyModalTitle').textContent = `جدول الصيدليات المناوبة — ${dutyData.month_name || dutyData.month} ${dutyData.year}`;
         document.getElementById('pharmacySearchInput').value = '';
+        const hoursInfo = document.getElementById('pharmacyHoursInfo');
+        if (hoursInfo) {
+            const hourLines = [
+                dutyData.working_hours && `ساعات العمل: ${dutyData.working_hours}`,
+                dutyData.duty_hours && `ساعات المناوبة: ${dutyData.duty_hours}`
+            ].filter(Boolean);
+            hoursInfo.textContent = hourLines.join(' — ');
+            hoursInfo.hidden = hourLines.length === 0;
+        }
         const todayDuty = getTodayDutyPharmacy();
         const todayDate = todayDuty ? todayDuty.date : '';
 
@@ -2385,7 +2395,7 @@
     }
 
     // --- ASYNC DATA LOADING WITH SCHEMA VALIDATION ---
-    const APP_VERSION = 'v78';
+    const APP_VERSION = 'v79';
     async function loadData() {
         try {
             // Cache-busting query defeats GitHub Pages / CDN stale data.json after approval.

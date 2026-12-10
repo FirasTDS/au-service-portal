@@ -20,6 +20,13 @@ function setup() {
     return {events,stored,removed,get assets(){return assets;},offline(){fail=true;}};
 }
 
+test('PWA cache and application data asset versions are refreshed together', () => {
+    const sw = fs.readFileSync(path.join(root,'sw.js'),'utf8');
+    const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+    assert.match(sw,/au-portal-v79/);
+    assert.match(html,/const APP_VERSION = 'v79'/);
+});
+
 test('manifest has a stable identity, scope, valid icons, and all precached assets exist', async () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
     assert.equal(manifest.id,manifest.start_url,'preserves the previously inferred install identity');
