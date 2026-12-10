@@ -328,6 +328,22 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
     assert.ok(index.includes('pharmacyHoursInfo') && index.includes('ساعات المناوبة'));
 });
 
+test('academic guide is linked from the portal, branded, and available offline', () => {
+    const index = read('index.html');
+    const guide = read('academic-guide.html');
+    const worker = read('sw.js');
+    const guideStyles = read('academic-guide.css');
+    assert.ok(index.includes('href="academic-guide.html"'));
+    assert.ok(guide.includes('href="index.html"'));
+    assert.ok(guide.includes('دليل الامتحانات والتقويم — القرار رقم ٢١'));
+    assert.ok(guide.includes('id="cwScore"') && guide.includes('id="gpaInput"'));
+    assert.ok(guide.includes('academic-guide.css?v=80'));
+    assert.ok(!guide.includes('cdn.tailwindcss.com'));
+    assert.ok(guideStyles.includes('.grid') && guideStyles.includes('.dark\\:bg-slate-950'));
+    assert.ok(guide.includes('shared.js?v=80') && guide.includes("portalStorage.set('susa_theme'"));
+    assert.ok(worker.includes("'academic-guide.html'") && worker.includes("'academic-guide.css'"));
+});
+
 test('pharmacy suggestions map to the pharmacies directory, not emergency', () => {
     const ctx = setup({services:{emergency:[],pharmacies:[]},transport:[]});
     ctx.checkItemExists = () => false;

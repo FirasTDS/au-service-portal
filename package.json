@@ -2,8 +2,12 @@
   "name": "au-service-portal",
   "private": true,
   "scripts": {
+    "build:academic-guide": "tailwindcss -i academic-guide.input.css -o academic-guide.css --minify",
     "test": "node --test tests/*.test.cjs",
     "validate": "python3 scripts/validate-project.py",
     "check": "npm run validate && npm run test && python3 scripts/update-ratings.py --selftest"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }

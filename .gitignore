@@ -3,6 +3,7 @@ token.txt
 *.token
 *.key
 .env
+node_modules/
 
 # Local OS & Scratch files
 .DS_Store

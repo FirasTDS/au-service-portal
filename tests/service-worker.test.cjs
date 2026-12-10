@@ -23,8 +23,8 @@ function setup() {
 test('PWA cache and application data asset versions are refreshed together', () => {
     const sw = fs.readFileSync(path.join(root,'sw.js'),'utf8');
     const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
-    assert.match(sw,/au-portal-v79/);
-    assert.match(html,/const APP_VERSION = 'v79'/);
+    assert.match(sw,/au-portal-v80/);
+    assert.match(html,/const APP_VERSION = 'v80'/);
 });
 
 test('manifest has a stable identity, scope, valid icons, and all precached assets exist', async () => {
@@ -40,7 +40,7 @@ test('manifest has a stable identity, scope, valid icons, and all precached asse
     const s=setup(); let done;
     s.events.install({waitUntil(promise){done=promise;}}); await done;
     for(const asset of s.assets) assert.ok(fs.existsSync(path.join(root,decodeURIComponent(asset))),asset);
-    for(const essential of ['index.html','style.css','shared.js','data.json','manifest.json']) assert.ok(s.assets.includes(essential));
+    for(const essential of ['index.html','academic-guide.html','academic-guide.css','style.css','shared.js','data.json','manifest.json']) assert.ok(s.assets.includes(essential));
     assert.ok(!s.assets.some(asset=>/token|admin/i.test(asset)));
 });
 

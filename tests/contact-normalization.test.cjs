@@ -79,7 +79,7 @@ test('existing directory numbers remain supported and page scripts compile', () 
         if (!contact) { assert.ok((item.note || '').includes('الرقم غير متوفر'), item.name); continue; }
         assert.equal(parse(contact).error, '', contact);
     }
-    for (const file of ['index.html', 'admin.html']) {
+    for (const file of ['index.html', 'admin.html', 'academic-guide.html']) {
         for (const script of read(file).matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
     }
 });
