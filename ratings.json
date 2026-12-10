@@ -1,12 +1,12 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-09T05:15:22+00:00",
-  "total_ratings": 214,
+  "fetched_at": "2026-12-10T09:09:02+00:00",
+  "total_ratings": 215,
   "places": {
     "0933574279\nشاهين": {
-      "avg": 4.33,
-      "count": 6
+      "avg": 3.86,
+      "count": 7
     },
     "0949071072\nمكتبة الفيصل": {
       "avg": 5.0,
