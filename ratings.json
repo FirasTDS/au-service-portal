@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-10T09:09:02+00:00",
-  "total_ratings": 215,
+  "fetched_at": "2026-12-11T10:44:34+00:00",
+  "total_ratings": 218,
   "places": {
     "0933574279\nشاهين": {
       "avg": 3.86,
@@ -17,8 +17,8 @@
       "count": 6
     },
     "0994207644\nموتور التوصيل ابراهيم": {
-      "avg": 4.5,
-      "count": 2
+      "avg": 4.67,
+      "count": 3
     },
     "0991824958\nقاعة مطالعة برايت هوب (study zone)": {
       "avg": 3.0,
@@ -197,8 +197,8 @@
       "count": 2
     },
     "0932286906\nمجد موتور": {
-      "avg": 5.0,
-      "count": 2
+      "avg": 4.67,
+      "count": 3
     },
     "0935411937\nعلي الزير": {
       "avg": 5.0,
@@ -265,8 +265,8 @@
       "count": 1
     },
     "0939746944\nمطعم العم": {
-      "avg": 5.0,
-      "count": 1
+      "avg": 3.0,
+      "count": 2
     }
   }
 }
