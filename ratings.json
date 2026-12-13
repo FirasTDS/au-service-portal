@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-12T10:51:48+00:00",
-  "total_ratings": 219,
+  "fetched_at": "2026-12-13T08:56:41+00:00",
+  "total_ratings": 227,
   "places": {
     "0933574279\nشاهين": {
       "avg": 3.86,
@@ -25,16 +25,16 @@
       "count": 2
     },
     "0947785541\nمطعم برايم فود": {
-      "avg": 3.75,
-      "count": 4
+      "avg": 3.2,
+      "count": 5
     },
     "0996538589\nمطعم الأحمد": {
       "avg": 3.6,
       "count": 5
     },
     "https://www.google.com/maps/place/MA+Donut+shop/@35.103549,36.162327,14z/data=!4m8!1m2!2m1!1sMA+Donut+shop!3m4!1s0x1523ef003039bd1b:0xdb0b9334ac978873!8m2!3d35.103549!4d36.162327\nMA Donut shop": {
-      "avg": 4.45,
-      "count": 11
+      "avg": 4.44,
+      "count": 16
     },
     "0944866328\nمكتب الحسن للإعمار": {
       "avg": 2.33,
@@ -113,8 +113,8 @@
       "count": 4
     },
     "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B4%D8%A7%D9%85&query_place_id=ChIJD3awJwDvIxURhSY3z96ULco\nكافيه شام": {
-      "avg": 4.5,
-      "count": 2
+      "avg": 4.67,
+      "count": 3
     },
     "0933368162\nمكتبة عمار": {
       "avg": 5.0,
@@ -267,6 +267,10 @@
     "0939746944\nمطعم العم": {
       "avg": 3.0,
       "count": 2
+    },
+    "0964683806\nMA donuts": {
+      "avg": 5.0,
+      "count": 1
     }
   }
 }
