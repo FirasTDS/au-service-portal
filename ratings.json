@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-13T08:56:41+00:00",
-  "total_ratings": 227,
+  "fetched_at": "2026-12-14T09:17:09+00:00",
+  "total_ratings": 229,
   "places": {
     "0933574279\nشاهين": {
       "avg": 3.86,
@@ -81,8 +81,8 @@
       "count": 3
     },
     "0956595857\nمطعم الفوانيس": {
-      "avg": 3.64,
-      "count": 11
+      "avg": 3.75,
+      "count": 12
     },
     "0988929432\nمجموعة طنجور للعقارات": {
       "avg": 3.0,
@@ -270,7 +270,7 @@
     },
     "0964683806\nMA donuts": {
       "avg": 5.0,
-      "count": 1
+      "count": 2
     }
   }
 }
