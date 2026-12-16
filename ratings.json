@@ -1,7 +1,7 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-15T15:11:56+00:00",
+  "fetched_at": "2026-12-16T09:23:39+00:00",
   "total_ratings": 230,
   "places": {
     "0933574279\nشاهين": {
@@ -25,7 +25,7 @@
       "count": 2
     },
     "0947785541\nمطعم برايم فود": {
-      "avg": 3.2,
+      "avg": 4.0,
       "count": 5
     },
     "0996538589\nمطعم الأحمد": {
