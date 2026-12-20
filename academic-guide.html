@@ -16,6 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="academic-guide.css?v=80" />
+  <link rel="stylesheet" href="style.css?v=81" />
+  <link rel="stylesheet" href="academic-theme.css?v=81" />
+  <script src="academic-tools.js?v=81"></script>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -96,8 +99,25 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+    <section class="guide-intro" aria-label="ابدأ بسؤالك">
+      <p class="guide-eyebrow">دليل الطالب · جامعة الأندلس</p>
+      <h2>سؤالك الدراسي، بخطوات واضحة</h2>
+      <p>احسب علامتك، افهم شروط الإنذار، وافتح المادة المرتبطة بالنتيجة.</p>
+      <div class="guide-questions">
+        <button class="btn-secondary" type="button" data-tool="grade">هل يحق لي دخول النهائي؟</button>
+        <button class="btn-secondary" type="button" data-tool="grade">كم أحتاج بالنهائي لأنجح؟</button>
+        <button class="btn-secondary" type="button" data-tool="standing">هل أنا تحت الإنذار؟</button>
+        <a class="btn-secondary" href="#sec-load">كم ساعة أستطيع تسجيلها؟</a>
+        <a class="btn-secondary" href="#sec-attendance">ماذا يحدث إذا غبت؟</a>
+      </div>
+    </section>
 
     <!-- Hero Highlights Strip (4 KPI Cards) -->
+    <aside class="guide-source" id="guide-source">
+      <strong>المصدر وحدود الدليل</strong>
+      <p>قرار مجلس التعليم العالي رقم ٢١، جلسة ٢٨/٩/٢٠١٤. آخر مطابقة لقواعد الحاسبة والجدول مع النسخة المصورة المرفقة: ٢٠/١٢/٢٠٢٦. لم يُتحقق من تعديلات لاحقة أو تعليمات الجامعة الحالية.</p>
+      <a href="documents/decision-21.pdf" class="btn-secondary" download>تحميل نسخة القرار الأصلية المصورة (PDF)</a>
+    </aside>
     <section aria-label="أهم الأرقام في القرار">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:border-tealbrand/50 transition">
@@ -174,6 +194,10 @@
 
       <!-- Tab 1: Eligibility & Final Grade Calculator -->
       <div id="tabGradePanel" class="p-5 space-y-5">
+        <p class="guide-note">هذه الحاسبة للمقررات النظرية. 50/50 و40/60 توزيعات افتراضية وليست بديلاً عن توصيف مقررك. للمقررات العملية والمشاريع والعيادات توزيع يقره مجلس الكلية (المادة ٤). النتيجة تفترض عدم وجود حرمان بسبب الغياب.</p>
+        <label class="guide-step" for="markStep">دقة العلامة المستخدمة لحساب أقل علامة مطلوبة
+          <select id="markStep"><option value="0.01">جزء من مئة (0.01)</option><option value="0.1">عُشر علامة (0.1)</option><option value="0.5">نصف علامة (0.5)</option><option value="1">علامة صحيحة (1)</option></select>
+        </label>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Faculty Type -->
           <div>
@@ -293,6 +317,16 @@
         </div>
 
         <!-- Standing Result Box -->
+        <div class="guide-fields">
+          <label>الفصل الحالي<select id="standingTerm"><option value="">اختر الفصل</option><option value="first">أول فصل منذ الالتحاق</option><option value="regular">فصل عادي لاحق</option><option value="summer">فصل صيفي</option></select></label>
+          <label>نوع الدراسة<select id="standingMode"><option value="">اختر النوع</option><option value="regular">منتظم</option><option value="remedial">مقبول في الاستدراكي</option></select></label>
+          <label>هل لديك إنذار سابق؟<select id="standingWarning"><option value="unknown">لا أعرف</option><option value="no">لا</option><option value="yes">نعم</option></select></label>
+          <label>هل سبق تطبيق استثناء 99 ساعة عليك؟<select id="standingException"><option value="unknown">لا أعرف</option><option value="no">لا</option><option value="yes">نعم</option></select></label>
+          <label>الفصول العادية المنجزة منذ الإنذار / بدء الاستدراكي<input id="standingElapsed" type="number" min="0" max="6" step="1" placeholder="دون احتساب الصيفي"></label>
+          <label>هل سبق أن كان المعدل أقل من 1.00 بعد الفصل الأول؟<select id="standingPriorLow"><option value="unknown">لا أعرف</option><option value="no">لا</option><option value="yes">نعم</option></select></label>
+          <label>معدل بداية الاستدراكي<select id="standingRemedialStart"><option value="">غير محدد / لا ينطبق</option><option value="low">1.00 إلى أقل من 1.50</option><option value="high">1.50 فأكثر</option></select></label>
+        </div>
+        <p class="guide-note">نتيجة إرشادية وفق النص المعروض، وليست قراراً بالإنذار أو الفصل. تاريخ الإنذار، قرارات القبول والاستثناءات تحتاج مراجعة السجل الرسمي.</p>
         <div id="standingResult" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
           أدخل معدلك التراكمي وعدد الساعات المنجزة لمعرفة وضعك الأكاديمي حسب المواد ٢١–٢٣ من القرار رقم ٢١.
         </div>
@@ -300,6 +334,7 @@
     </section>
 
     <!-- Quick-Jump Category Pills -->
+    <div class="guide-jump"><label for="guideJump">انتقل إلى</label><select id="guideJump"><option value="">اختر موضوعاً</option><option value="tools-section">الحاسبات</option><option value="sec-eligibility">الترشح والنهائي</option><option value="sec-warnings">الإنذار والفصل</option><option value="sec-remedial">الاستدراكي</option><option value="sec-attendance">الغياب والانسحاب</option><option value="sec-load">العبء الدراسي</option><option value="sec-tables">جداول التقديرات</option><option value="sec-graduation">التخرج والاعتراض</option></select></div>
     <nav aria-label="الانتقال السريع للأقسام" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
       <a href="#sec-eligibility" class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-tealbrand hover:text-tealbrand transition">
         ١. الترشح والنهائي
@@ -496,35 +531,36 @@
               <tr>
                 <th class="py-3 px-4">الفصل الدراسي</th>
                 <th class="py-3 px-4">الحد الأدنى</th>
-                <th class="py-3 px-4">الحد الأعلى</th>
-                <th class="py-3 px-4">كليات بساعات معتمدة أعلى</th>
+                <th class="py-3 px-4">الحد الأعلى المعتاد + الزيادة المشروطة*</th>
+                <th class="py-3 px-4">الكليات التي تتجاوز خطتها ٢٠٠ ساعة معتمدة</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
               <tr>
                 <td class="py-3 px-4 font-bold">الأول (الخريف)</td>
                 <td class="py-3 px-4">١٢ ساعة</td>
-                <td class="py-3 px-4">١٨ ساعة*</td>
+                <td class="py-3 px-4">١٨ ساعة + ٣ ساعات*</td>
                 <td class="py-3 px-4">٢٥ ساعة</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-bold">الثاني (الشتاء)</td>
                 <td class="py-3 px-4">١٢ ساعة</td>
-                <td class="py-3 px-4">١٨ ساعة*</td>
+                <td class="py-3 px-4">١٨ ساعة + ٣ ساعات*</td>
                 <td class="py-3 px-4">٢٥ ساعة</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-bold">الثالث (الصيفي)</td>
-                <td class="py-3 px-4">—</td>
-                <td class="py-3 px-4">٩ ساعات*</td>
-                <td class="py-3 px-4">٩ ساعات*</td>
+                <td class="py-3 px-4">٣ ساعات</td>
+                <td class="py-3 px-4">٩ ساعات + ٣ ساعات*</td>
+                <td class="py-3 px-4">٩ ساعات + ٣ ساعات*</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
-          * إذا كان معدل الطالب في الفصل السابق لا يقل عن (٨٠) أو (٣) نقاط.
+          * الزيادة بمقدار ٣ ساعات مشروطة بمعدل الفصل السابق الذي لا يقل عن ٨٠٪ أو ٣ نقاط؛ يصبح المجموع ٢١ ساعة عادياً أو ١٢ ساعة صيفياً. راجع تسجيل الكلية لتحديد انطباق عمود الكليات ذات الساعات الأعلى على خطتك.
         </p>
+        <p class="guide-note"><strong>الاستدراكي:</strong> حالة منفصلة بحد أقصى ١٥ ساعة في الفصل العادي و٦ في الصيفي وفق المادة ٢٢. <strong>فصل التخرج:</strong> له الاستثناء أدناه. <a href="documents/decision-21.pdf#page=4" target="_blank" rel="noopener noreferrer">راجع جدول المادة ١٨ في الصفحة ٤ من الأصل</a>.</p>
         <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 text-sm text-slate-700 dark:text-slate-200">
           <strong>فصل التخرج:</strong> يجوز أن يصل العبء الدراسي في فصل التخرج إلى <strong>٢١ ساعة</strong> في الفصول العادية و<strong>١٢ ساعة</strong> في الفصل الصيفي، كما يحق للطالب تسجيل أقل من الحد الأدنى إذا كان يحتاج ساعات أقل للتخرج.
         </div>
@@ -694,6 +730,8 @@
 
       function applyTheme(isDark) {
         applyPortalTheme(isDark ? 'dark' : 'light');
+        document.querySelector('header img[alt="شعار اتحاد طلبة سوريا"]').src = isDark ? 'union-emblem-dark.png' : 'Asset%201.png';
+        document.querySelector('header img[alt="شعار جمعية طلاب الطب السوريين - سمسا"]').src = isDark ? 'smsa-emblem-dark.png' : 'smsa-emblem.png';
         if (isDark) {
           htmlEl.classList.add('dark');
           sunIcon.classList.remove('hidden');
@@ -722,6 +760,8 @@
       const tabStandingPanel = document.getElementById('tabStandingPanel');
 
       function switchTab(activeTab) {
+        tabGradeBtn.setAttribute('aria-pressed', String(activeTab === 'grade'));
+        tabStandingBtn.setAttribute('aria-pressed', String(activeTab === 'standing'));
         if (activeTab === 'grade') {
           tabGradePanel.classList.remove('hidden');
           tabStandingPanel.classList.add('hidden');
@@ -737,6 +777,12 @@
 
       tabGradeBtn.addEventListener('click', () => switchTab('grade'));
       tabStandingBtn.addEventListener('click', () => switchTab('standing'));
+      switchTab('grade');
+      document.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', () => {
+        switchTab(button.dataset.tool);
+        document.getElementById(button.dataset.tool === 'grade' ? 'cwScore' : 'gpaInput').focus();
+        document.getElementById('tools-section').scrollIntoView();
+      }));
 
       // 3. Tab 1: Eligibility & Final Grade Calculator
       const facultyType = document.getElementById('facultyType');
@@ -752,7 +798,7 @@
       function getSplit() {
         if (facultyType.value === 'applied') return { cwMax: 50, finalMax: 50 };
         if (facultyType.value === 'theoretical') return { cwMax: 40, finalMax: 60 };
-        const cw = Math.min(90, Math.max(10, parseFloat(customCwMax.value) || 50));
+        const cw = customCwMax.value.trim() === '' ? NaN : Number(customCwMax.value);
         return { cwMax: cw, finalMax: 100 - cw };
       }
 
@@ -773,6 +819,11 @@
 
       function updateGradeCalculator() {
         const { cwMax, finalMax } = getSplit();
+        if (!Number.isFinite(cwMax) || cwMax < 10 || cwMax > 90) {
+          gradeResult.textContent = 'أدخل توزيعاً صحيحاً: أعمال الفصل من 10 إلى 90 ومجموع الأعمال والنهائي 100.';
+          customFinalMax.value = '';
+          return;
+        }
         customFinalMax.value = finalMax;
         cwMaxLabel.textContent = `(من ${cwMax})`;
         finalMaxLabel.textContent = `(من ${finalMax} — اختياري)`;
@@ -814,14 +865,16 @@
         // Eligible! Check if final score is provided
         if (finalRaw === '') {
           const finalThreshold = finalMax * 0.25;
+          const minimum = minimumFinalMark(cw, cwMax, finalMax, Number(document.getElementById('markStep').value));
           gradeResult.className = 'rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 p-4 space-y-1.5';
           gradeResult.innerHTML = `
             <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-extrabold text-base">
               <span>✅ مرشّح لدخول الامتحان النهائي</span>
             </div>
             <p class="text-sm text-slate-700 dark:text-slate-300">
-              حققت شرط الترشح (≥ ${cwThreshold} من ${cwMax}). للنجاح في المقرر تحتاج للحصول على <strong>${finalThreshold} من ${finalMax}</strong> على الأقل في النهائي، وأن يصل مجموعك النهائي إلى <strong>50</strong> على الأقل.
+              حققت شرط الترشح (≥ ${cwThreshold} من ${cwMax}). <strong>أقل علامة نهائي مطلوبة: ${minimum === null ? 'لا يمكن بلوغ النجاح بهذا التوزيع' : minimum + ' من ' + finalMax}</strong> وفق دقة العلامة المختارة وجبر المجموع للأعلى.
             </p>
+            <p>شرط النهائي مستقل: ≥ ${finalThreshold}. شرط المجموع بعد الجبر: ≥ 50. لا يُجبر شرط الـ25٪ نفسه. <a href="#sec-eligibility">المواد ٤، ١٧، ٢٧-هـ</a></p>
           `;
           return;
         }
@@ -835,7 +888,7 @@
 
         const finalThreshold = finalMax * 0.25;
         const passedFinalMin = finalScore >= finalThreshold;
-        const rawTotal = cw + finalScore;
+        const rawTotal = Number((cw + finalScore).toFixed(8));
         const roundedTotal = Math.ceil(rawTotal);
 
         if (!passedFinalMin) {
@@ -859,7 +912,7 @@
           ? 'rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 p-4 space-y-2'
           : 'rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 space-y-2';
 
-        const ceilNote = roundedTotal > rawTotal ? ` (تم الجبر من ${rawTotal.toFixed(1)} إلى ${roundedTotal} حسب المادة ٢٧-هـ)` : '';
+        const ceilNote = ` (قبل الجبر: ${Number(rawTotal.toFixed(8))}؛ بعد الجبر: ${roundedTotal} — المادة ٢٧-هـ)`;
 
         gradeResult.innerHTML = `
           <div class="flex items-center justify-between flex-wrap gap-2">
@@ -887,6 +940,7 @@
       customCwMax.addEventListener('input', updateGradeCalculator);
       cwScoreInput.addEventListener('input', updateGradeCalculator);
       finalScoreInput.addEventListener('input', updateGradeCalculator);
+      document.getElementById('markStep').addEventListener('change', updateGradeCalculator);
 
       // 4. Tab 2: Academic Standing & Remedial Status Checker
       const gpaInput = document.getElementById('gpaInput');
@@ -894,77 +948,21 @@
       const standingResult = document.getElementById('standingResult');
 
       function updateStandingChecker() {
-        const gpaRaw = gpaInput.value.trim();
-        const hoursRaw = hoursInput.value.trim();
-
-        if (gpaRaw === '') {
-          standingResult.className = 'rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 text-sm text-slate-600 dark:text-slate-300';
-          standingResult.innerHTML = 'أدخل معدلك التراكمي وعدد الساعات المنجزة لمعرفة وضعك الأكاديمي حسب المواد ٢١–٢٣ من القرار رقم ٢١.';
-          return;
-        }
-
-        const gpa = parseFloat(gpaRaw);
-        const hours = hoursRaw === '' ? 0 : Number(hoursRaw);
-
-        if (isNaN(gpa) || gpa < 0 || gpa > 4) {
-          standingResult.className = 'rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 p-4 text-sm text-rose-700 dark:text-rose-300 font-bold';
-          standingResult.textContent = 'يرجى إدخال معدل تراكمي صحيح بين 0.00 و 4.00.';
-          return;
-        }
-
-        if (hoursRaw !== '' && (!Number.isInteger(hours) || hours < 0 || hours > 250)) {
-          standingResult.className = 'rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 p-4 text-sm text-rose-700 dark:text-rose-300 font-bold';
-          standingResult.textContent = 'يرجى إدخال عدد صحيح من الساعات بين 0 و 250.';
-          return;
-        }
-
-        if (gpa >= 2.0) {
-          standingResult.className = 'rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 p-4 space-y-1.5';
-          standingResult.innerHTML = `
-            <div class="font-extrabold text-emerald-700 dark:text-emerald-300 text-base">✅ طالب منتظم (وضع أكاديمي سليم)</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">
-              معدلك التراكمي (<strong>${gpa.toFixed(2)}</strong>) يساوي أو يفوق الحد الأدنى (٢.٠٠)، وبالتالي لا يوجد إنذار أكاديمي، وتكون مؤهلاً للتخرج عند إتمام جميع مقررات خطتك الدراسية ضمن المدة القصوى.
-            </p>
-          `;
-        } else if (gpa >= 1.75 && hours >= 99) {
-          standingResult.className = 'rounded-2xl border border-teal-300 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/30 p-4 space-y-1.5';
-          standingResult.innerHTML = `
-            <div class="font-extrabold text-teal-800 dark:text-teal-300 text-base">⚠️ إنذار أكاديمي مع استثناء الـ ٩٩ ساعة</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">
-              بما أنك أتممت بنجاح <strong>${hours} ساعة</strong> (≥ ٩٩ ساعة) ومعدلك التراكمي <strong>${gpa.toFixed(2)}</strong> (≥ ١.٧٥)، فأنت <strong>مُستثنى من الفصل</strong> من التخصص ما دام معدلك لا يقل عن ١.٧٥. انتبه: إذا تدنى معدلك عن ١.٧٥ في أي فصل لاحق يُفصل الطالب من التخصص <strong>دون إنذار</strong> (المادة ٢١-ج).
-            </p>
-          `;
-        } else if (gpa >= 1.5) {
-          standingResult.className = 'rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4 space-y-1.5';
-          standingResult.innerHTML = `
-            <div class="font-extrabold text-amber-800 dark:text-amber-300 text-base">⚠️ إنذار أكاديمي (المعدل بين ١.٥٠ و ١.٩٩)</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">
-              • لديك مهلة أقصاها <strong>فصلان دراسيان</strong> (عدا الصيفي) لرفع معدلك إلى <strong>٢.٠٠</strong> فأكثر.<br />
-              • في حال الفصل بسبب عدم رفع المعدل، يحق لك القبول في <strong>الدراسة الخاصة الاستدراكية</strong> لمدة <strong>٤ فصول دراسية</strong> (بعبء أقصى ١٥ ساعة في العادي و٦ ساعات في الصيفي).
-            </p>
-          `;
-        } else if (gpa >= 1.0) {
-          standingResult.className = 'rounded-2xl border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-1.5';
-          standingResult.innerHTML = `
-            <div class="font-extrabold text-amber-800 dark:text-amber-300 text-base">⚠️ إنذار أكاديمي مشدّد (المعدل بين ١.٠٠ و ١.٤٩)</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">
-              • في حال الفصل بسبب تدني المعدل، يحق لك القبول في <strong>الدراسة الخاصة الاستدراكية</strong> وفق الآتي: تُمنح <strong>فصلاً واحداً</strong> لرفع المعدل إلى <strong>١.٥٠</strong>، وإذا نجحت تُمنح <strong>٣ فصول إضافية</strong> لرفعه إلى <strong>٢.٠٠</strong>.<br />
-              • العبء الدراسي الأقصى في الاستدراكي: <strong>١٥ ساعة</strong> في الفصل العادي و<strong>٦ ساعات</strong> في الصيفي.
-            </p>
-          `;
-        } else {
-          standingResult.className = 'rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 space-y-1.5';
-          standingResult.innerHTML = `
-            <div class="font-extrabold text-rose-700 dark:text-rose-300 text-base">🚨 خطر الفصل الفوري من التخصص (أقل من ١.٠٠)</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">
-              بموجب المادة (٢٣-أ)، يُفصل من التخصص الطالب الذي يحصل على أقل من <strong>نقطة واحدة</strong> في المعدل التراكمي في أي فصل بعد الفصل الأول من التحاقه بالجامعة (عدا الصيفي). وإذا تكرر ذلك في أي فصل لاحق <strong>يُفصل من الجامعة نهائياً</strong>.
-            </p>
-          `;
-        }
+        const value = id => document.getElementById(id).value;
+        const number = id => value(id).trim() === '' ? NaN : Number(value(id));
+        standingResult.className = 'guide-result';
+        standingResult.textContent = academicStanding({gpa:number('gpaInput'),hours:number('hoursInput'),
+          term:value('standingTerm'),mode:value('standingMode'),warning:value('standingWarning'),
+          elapsed:number('standingElapsed'),priorLow:value('standingPriorLow'),remedialStart:value('standingRemedialStart'),priorException:value('standingException')});
+        const link = document.createElement('a');
+        link.href = value('standingMode') === 'remedial' ? '#sec-remedial' : '#sec-warnings';
+        link.textContent = ' اقرأ القواعد والاستثناءات';
+        standingResult.append(link);
       }
 
       gpaInput.addEventListener('input', updateStandingChecker);
       hoursInput.addEventListener('input', updateStandingChecker);
+      document.querySelectorAll('.guide-fields input,.guide-fields select').forEach(input => input.addEventListener('input', updateStandingChecker));
 
       // 5. Live Search & Highlight
       const searchInput = document.getElementById('searchInput');
@@ -972,6 +970,19 @@
       const searchStatus = document.getElementById('searchStatus');
       const noResultsMsg = document.getElementById('noResultsMsg');
       const ruleCards = Array.from(document.querySelectorAll('.rule-card'));
+      const summaries = ['حدود أعمال الفصل والنهائي، وجبر العلامة.','متى يبدأ الإنذار، وما المهلة والاستثناءات؟','شروط القبول والمهل في الدراسة الاستدراكية.','حد الغياب، الأعذار، الانسحاب وغير المكتمل.','حدود مشروطة بالمعدل واستثناءات الاستدراكي والتخرج.','تحويل العلامات إلى حروف ونقاط.','شروط التخرج ونطاق الاعتراض على العلامة.'];
+      ruleCards.forEach((card, index) => {
+        const heading = card.firstElementChild;
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.append(heading);
+        const hint = document.createElement('p'); hint.textContent = summaries[index]; summary.append(hint);
+        const body = document.createElement('div'); body.className = 'guide-rule-body';
+        while (card.firstChild) body.append(card.firstChild);
+        const link = document.createElement('a'); link.href = '#' + card.id; link.className = 'guide-section-link';
+        link.textContent = 'رابط هذا القسم'; body.append(link);
+        details.append(summary, body); card.append(details);
+      });
 
       // Store original HTML of each card to restore cleanly on search reset
       const originalCardHTML = ruleCards.map((card) => card.innerHTML);
@@ -1031,6 +1042,7 @@
           if (card.textContent.toLowerCase().includes(query.toLowerCase())) {
             card.classList.remove('hidden');
             highlightTextNodes(card, regex);
+            card.querySelector('details').open = true;
             visibleCount++;
           } else {
             card.classList.add('hidden');
@@ -1039,7 +1051,8 @@
 
         if (visibleCount === 0) {
           noResultsMsg.classList.remove('hidden');
-          searchStatus.classList.add('hidden');
+          searchStatus.textContent = 'لم يتم العثور على أقسام مطابقة.';
+          searchStatus.classList.remove('hidden');
         } else {
           noResultsMsg.classList.add('hidden');
           searchStatus.textContent = `تم العثور على "${query}" في ${visibleCount} قسم.`;
@@ -1053,6 +1066,27 @@
         performSearch();
         searchInput.focus();
       });
+      searchInput.setAttribute('aria-label', 'البحث في مواد القرار');
+      function revealSection() {
+        const section = document.getElementById(location.hash.slice(1));
+        if (!section) return;
+        if (searchInput.value) { searchInput.value = ''; performSearch(); }
+        const details = section.querySelector('details');
+        if (details) {
+          details.open = true;
+          section.querySelector('summary').focus({preventScroll:true});
+        }
+        section.scrollIntoView();
+      }
+      document.getElementById('guideJump').addEventListener('change', event => {
+        if (event.target.value) { location.hash = event.target.value; revealSection(); }
+      });
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash === location.hash) revealSection();
+      });
+      window.addEventListener('hashchange', revealSection);
+      if (location.hash) revealSection();
     })();
   </script>
 </body>
