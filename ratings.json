@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-23T00:55:32+00:00",
-  "total_ratings": 239,
+  "fetched_at": "2026-12-24T01:01:55+00:00",
+  "total_ratings": 240,
   "places": {
     "0933574279\nشاهين": {
       "avg": 4.0,
@@ -57,8 +57,8 @@
       "count": 8
     },
     "0940447761\nمطعم الملك": {
-      "avg": 3.25,
-      "count": 8
+      "avg": 3.33,
+      "count": 9
     },
     "0983162723\nFriends  cafe": {
       "avg": 4.33,
