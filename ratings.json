@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2026-12-26T00:46:58+00:00",
-  "total_ratings": 240,
+  "fetched_at": "2026-12-27T00:16:36+00:00",
+  "total_ratings": 241,
   "places": {
     "0933574279\nشاهين": {
       "avg": 4.0,
@@ -286,6 +286,10 @@
     },
     "0994229605\nابو موسى": {
       "avg": 5.0,
+      "count": 1
+    },
+    "0933090289\nاحمد": {
+      "avg": 4.0,
       "count": 1
     }
   }
