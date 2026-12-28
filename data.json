@@ -346,6 +346,11 @@
         },
         "map_url": "https://maps.app.goo.gl/sR76kMDL2fEtU4VW8?g_st=ic",
         "address": "حي القصور بعد مشفى الحياة ب300 متر بأتجاه السوق"
+      },
+      {
+        "name": "منقوشة&فرايز",
+        "phone": "0959876806",
+        "address": "بالسوق قريب المقص مقابل الحلاق طنجور"
       }
     ],
     "supermarkets": [
@@ -641,6 +646,15 @@
       {
         "name": "الذهبي للطباعه_جنب مكتبة الجامعة",
         "phone": "0988314600"
+      },
+      {
+        "name": "مركز كنامة للمستلزمات الطبية",
+        "phone": "0998716040",
+        "hours": {
+          "open": "08:00",
+          "close": "23:00"
+        },
+        "note": "كافة مستلزمات طب الاسنان و العيادات السنية و الهندسة الطبية"
       }
     ],
     "maintenance": [
@@ -685,6 +699,10 @@
           "allday": true
         },
         "note": "خدمة حجز جوازات سفر خارجي وداخلي"
+      },
+      {
+        "name": "مغسلة الفرات  نزلة الخليل مقابيل الازهار العالمية ‭٠٩٣٢ ٥٨٥ ٢٠٥",
+        "phone": "0932585205"
       }
     ],
     "delivery": [
@@ -715,6 +733,21 @@
         "name": "احمد",
         "phone": "0933090289",
         "note": "سريع وأمين"
+      },
+      {
+        "name": "علي",
+        "phone": "0933994281",
+        "delivery": {
+          "areas": "القدموس والسكن",
+          "fee": "750",
+          "kind": "كلاهما"
+        },
+        "hours": {
+          "open": "17:00",
+          "close": "00:00"
+        },
+        "address": "بقالية جودي الاستراد",
+        "note": "مناطق التوصيل: القدموس والسكن\nنوع الطلبات: كلاهما"
       }
     ],
     "taxis": [
@@ -950,6 +983,12 @@
       {
         "name": "كافيه شهلا",
         "link": "https://www.instagram.com/shahla_cafe?vrfl=MTNxcjl1bHl3NnNoNw=="
+      },
+      {
+        "name": "سينورا",
+        "phone": "0983729509 / 0996643413",
+        "website": "https://www.instagram.com/cinnora12?jplx=MTFpbm4zbXdka3VjdA==",
+        "address": "القدموس ، المقص، الشارع العام، دخلة مكتبة الفيصل"
       }
     ],
     "rental": [
@@ -1673,7 +1712,12 @@
     "429733db09909622033c40e3a10cdfebd242017bde3feeb098c30bc5a3a04703": "approved",
     "3a09f3ba5b771b7f36cfd95b8cb877c2db83e22d7eff05029c5f577e6e963a7c": "resolved",
     "abeeb92a0e1240af5378f45a67fb69075cd6ff36764774e87da0cac959832e59": "resolved",
-    "28186bd64d72ba4bef57a08a6aa1939bbc823bfea7d2f874f317df987bf22add": "approved"
+    "28186bd64d72ba4bef57a08a6aa1939bbc823bfea7d2f874f317df987bf22add": "approved",
+    "ada6eb95a031cf64eea78cfe3538e129484cb90fa878f1a9813dba875d550d0b": "approved",
+    "1f58a3e0bec72f5cf94f9a2f816c076191d81c50b5403fef0e628e5eae395a9e": "approved",
+    "5d78678c7922a8c42cec59129bf9894faaa99294c83cf86a050963116918fbf6": "approved",
+    "7dfdaeca9803cabdb661df7fbc7358b1aaeb0dc64181f748ff75edd03f99ef6e": "approved",
+    "5eae48ebdb06f470eb4dc005b18f95187ab54ba6a541cc2902fd2b4a6a666df0": "approved"
   },
   "suggestion_status": {
     "4950b03e-1621-4ab6-8e59-2a60574289b7": {
@@ -1907,6 +1951,26 @@
     "d93f53a1-2633-4f7d-8198-e6ad0602b9e1": {
       "status": "approved",
       "updated": "2026-12-02"
+    },
+    "db6d57b0-fe3e-4f94-885e-0d6dd79fcef1": {
+      "status": "approved",
+      "updated": "2026-12-28"
+    },
+    "c4f87245-a377-4e7a-b935-c3c38e8bb6dc": {
+      "status": "approved",
+      "updated": "2026-12-28"
+    },
+    "623b0ddf-cd81-468e-a5ba-218b5c1ebebd": {
+      "status": "approved",
+      "updated": "2026-12-28"
+    },
+    "d1b1d4af-08a2-4106-ab61-5abe9393cd9d": {
+      "status": "approved",
+      "updated": "2026-12-28"
+    },
+    "faf1f929-8b22-4f0d-b232-ef958c4973e8": {
+      "status": "approved",
+      "updated": "2026-12-28"
     }
   },
   "trash": [
