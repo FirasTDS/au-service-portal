@@ -1,8 +1,8 @@
 {
   "source": "google-sheet",
   "sheet_id": "1owergoyNbXTjGCDw6Va0EWXCAIEw15K7lEeZl63CFiI",
-  "fetched_at": "2027-01-01T01:45:14+00:00",
-  "total_ratings": 248,
+  "fetched_at": "2027-01-02T01:46:42+00:00",
+  "total_ratings": 249,
   "places": {
     "0933574279\nشاهين": {
       "avg": 4.0,
@@ -101,8 +101,8 @@
       "count": 12
     },
     "0993979581\nمطعم شهد العسل": {
-      "avg": 3.5,
-      "count": 4
+      "avg": 3.6,
+      "count": 5
     },
     "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AA%20%D9%84%D9%85%D9%8A%D8%A7&query_place_id=ChIJrz6KXwDtIxURg7dMkNh0l58\nكافية الست لميا": {
       "avg": 3.5,
