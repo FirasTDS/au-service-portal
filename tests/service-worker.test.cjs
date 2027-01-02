@@ -23,8 +23,8 @@ function setup() {
 test('PWA cache and application data asset versions are refreshed together', () => {
     const sw = fs.readFileSync(path.join(root,'sw.js'),'utf8');
     const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
-    assert.match(sw,/au-portal-v83/);
-    assert.match(html,/const APP_VERSION = 'v83'/);
+    assert.match(sw,/au-portal-v84/);
+    assert.match(html,/const APP_VERSION = 'v84'/);
     assert.ok(sw.includes("'directory-enhancements.js'") && sw.includes("'about.html'"));
 });
 

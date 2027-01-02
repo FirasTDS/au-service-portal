@@ -10,7 +10,7 @@
             "reason": "الرقم يعود لصيدلية ديما حسن، بتأكيد المشرف"
           }
         ],
-        "note": "إسعاف وطوارئ 24 ساعة - مدخل المشفى · الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» (ورد رقم قديم غير مؤكد بـ 6 أرقام بدليل syria-on.com: 043-781100)",
+        "note": "إسعاف وطوارئ 24 ساعة - مدخل المشفى · الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» (ورد رقم قديم غير مؤكد بـ 6 أرقام بدليل syria-on.com: 043-781100) · ورد أيضاً بخرائط Google: 043-655998",
         "hours": {
           "allday": true
         },
@@ -25,7 +25,11 @@
             "reason": "الرقم يعود لصيدلية رهف خدام، بتأكيد المشرف"
           }
         ],
-        "note": "رعاية صحية أولية ولقاحات - غرب المستوصف · الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»"
+        "note": "رعاية صحية أولية ولقاحات - غرب المستوصف · الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "address": "35W5+QX4, Al Qadmus, Syria",
+        "lat": 35.0968895,
+        "lng": 36.1599583,
+        "map_url": "https://www.google.com/maps?q=35.0968895,36.1599583"
       },
       {
         "name": "منظومة الإسعاف السريع (الهلال الأحمر)",
@@ -37,13 +41,26 @@
       {
         "name": "صيدلية رائد غنام",
         "phone": "0187557333",
-        "address": "طريق الثانوية",
-        "rating_contact": "0437557333"
+        "address": "طريق الثانوية (4526+C4F)",
+        "rating_contact": "0437557333",
+        "hours": {
+          "open": "08:30",
+          "close": "15:00",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "note": "الموقع والدوام من خرائط Google — يُرجى التأكيد"
       },
       {
         "name": "صيدلية راما دنيا",
         "phone": "0949966150",
-        "address": "الأستراد شرق مشفى الحياة جانب مطعم شهد العسل"
+        "address": "الأستراد شرق مشفى الحياة جانب مطعم شهد العسل (4526+JP5)"
       },
       {
         "name": "صيدلية غانيا ونوس",
@@ -60,20 +77,46 @@
       {
         "name": "صيدلية زينب الدالي",
         "phone": "0187553044",
-        "address": "طريق الجرد - حي القصور",
-        "rating_contact": "0437553044"
+        "address": "طريق الجرد - حي القصور (4536+2V5)",
+        "rating_contact": "0437553044",
+        "hours": {
+          "open": "08:00",
+          "close": "15:00",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "note": "الموقع والدوام من خرائط Google (صيدلية زينب) — يُرجى التأكيد"
       },
       {
         "name": "صيدلية ديما حسن",
         "phone": "0187553700",
-        "address": "جانب مدخل المشفى الوطني",
+        "address": "جانب مدخل المشفى الوطني (4526+8GG)",
         "rating_contact": "0437553700"
       },
       {
         "name": "صيدلية الهديل",
-        "phone": "0187557211",
-        "address": "الشارع الرئيسي مقابل ثانوية نورس طه",
-        "rating_contact": "0437557211"
+        "phone": "0187557211 / 0994280226",
+        "address": "الشارع الرئيسي مقابل ثانوية نورس طه (4525+VQM)",
+        "rating_contact": "0437557211",
+        "hours": {
+          "open": "08:00",
+          "close": "15:30",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "note": "جوال إضافي ودوام من خرائط Google — يُرجى التأكيد"
       },
       {
         "name": "صيدلية الحياة",
@@ -112,12 +155,12 @@
       {
         "name": "صيدلية الخير",
         "phone": "0959748072",
-        "address": "طريق مصياف جانب كافتيريا دونر"
+        "address": "طريق مصياف جانب كافتيريا دونر (4527+G89)"
       },
       {
         "name": "صيدلية الحنان",
         "phone": "0992374734",
-        "address": "استراد - مفرق الميدان - بناية درغام"
+        "address": "استراد - مفرق الميدان - بناية درغام (445R+3CG)"
       },
       {
         "name": "صيدلية لمى خضور",
@@ -162,7 +205,7 @@
       {
         "name": "صيدلية سمر حسن",
         "phone": "0187556304",
-        "address": "المقص فوق محلات سلامة",
+        "address": "المقص فوق محلات سلامة (4526+3FR)",
         "rating_contact": "0437556304"
       },
       {
@@ -197,7 +240,7 @@
       {
         "name": "Pharmacie Amal Sleimane",
         "address": "35X6+WF9, Al Qadmus, Syria",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · مرتبط محتمل بصيدلية امل سليمان — بانتظار تأكيد المشرف قبل الدمج",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · مرتبط محتمل بصيدلية امل سليمان — بانتظار تأكيد المشرف قبل الدمج · رقم خرائط Google القديم: 043-655223 (يطابق صيدلية امل سليمان)",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=Pharmacie%20Amal%20Sleimane&query_place_id=ChIJq6qqarPuIxURx1T01irCxtg",
         "map_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie%20Amal%20Sleimane&query_place_id=ChIJq6qqarPuIxURx1T01irCxtg",
         "phone": ""
@@ -210,7 +253,7 @@
       {
         "name": "صيدلية شادن",
         "address": "4526+4R4, Al Qadmus, Syria",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · رقم خرائط Google القديم: 043-657213",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%AF%D9%86&query_place_id=ChIJNXbkHmHvIxUR9Hax4GrzxEU",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%AF%D9%86&query_place_id=ChIJNXbkHmHvIxUR9Hax4GrzxEU",
         "phone": ""
@@ -218,17 +261,34 @@
       {
         "name": "صيدلية عامر قداح",
         "address": "35X5+3WX، Unnamed Road, Al Qadmus, Syria",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» (ورد رقم قديم غير مؤكد بدليل net4syria.net: 043-657161)",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» (ورد رقم قديم غير مؤكد بدليل net4syria.net: 043-657161) · أكدته خرائط Google مع الدوام",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B9%D8%A7%D9%85%D8%B1%20%D9%82%D8%AF%D8%A7%D8%AD&query_place_id=ChIJmyiPf0vpIxUR6TJK284SonA",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B9%D8%A7%D9%85%D8%B1%20%D9%82%D8%AF%D8%A7%D8%AD&query_place_id=ChIJmyiPf0vpIxUR6TJK284SonA",
-        "phone": ""
+        "phone": "",
+        "hours": {
+          "open": "09:00",
+          "close": "15:00",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
       }
     ],
     "restaurants": [
       {
         "name": "مطعم الفوانيس",
         "phone": "0956595857",
-        "note": "مطعم بطابع تراثي في القدموس (esyria.sy)"
+        "note": "مطعم بطابع تراثي في القدموس (esyria.sy) · الموقع والدوام من خرائط Google (مطعم فوانيس)",
+        "address": "4536+H2F, Al Qadmus, Syria",
+        "hours": {
+          "open": "10:30",
+          "close": "00:00"
+        }
       },
       {
         "name": "مطعم الأحمد",
@@ -334,10 +394,11 @@
       {
         "name": "سوبر ماركت رامي",
         "phone": "0951460666",
-        "address": "الاستراد_ مقابل مفرق مطعم نايا",
+        "address": "الاستراد_ مقابل مفرق مطعم نايا (4547+754)",
         "hours": {
           "allday": true
-        }
+        },
+        "note": "اسم خرائط Google: سوبر ماركت علي رامي ابراهيم"
       },
       {
         "name": "حسان وطفي",
@@ -345,7 +406,11 @@
         "rating_contact": "https://www.google.com/maps/place/%D8%AD%D8%B3%D8%A7%D9%86+%D9%88%D8%B7%D9%81%D9%8A/@35.1026635,36.1623844,14z/data=!4m8!1m2!2m1!1s%D8%AD%D8%B3%D8%A7%D9%86+%D9%88%D8%B7%D9%81%D9%8A!3m4!1s0x1523ef56524875e7:0x9e6c23fc0d59914f!8m2!3d35.1026635!4d36.1623844",
         "map_url": "https://www.google.com/maps/place/%D8%AD%D8%B3%D8%A7%D9%86+%D9%88%D8%B7%D9%81%D9%8A/@35.1026635,36.1623844,14z/data=!4m8!1m2!2m1!1s%D8%AD%D8%B3%D8%A7%D9%86+%D9%88%D8%B7%D9%81%D9%8A!3m4!1s0x1523ef56524875e7:0x9e6c23fc0d59914f!8m2!3d35.1026635!4d36.1623844",
         "phone": "",
-        "address": "4536+3X6, Al Qadmus, Syria"
+        "address": "4536+3X6, Al Qadmus, Syria",
+        "hours": {
+          "open": "08:15",
+          "close": "00:00"
+        }
       },
       {
         "name": "دكان رغداء خزام",
@@ -361,7 +426,19 @@
         "rating_contact": "https://www.google.com/maps/place/%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D8%B9%D9%8A%D9%86+%D8%AE%D8%B6%D9%88%D8%B1+%D9%88%D9%81%D8%AF%D8%A7%D8%A1+%D8%A7%D8%B3%D8%B9%D8%AF+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/@35.1028137,36.162411999999996,14z/data=!4m8!1m2!2m1!1s%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D8%B9%D9%8A%D9%86+%D8%AE%D8%B6%D9%88%D8%B1+%D9%88%D9%81%D8%AF%D8%A7%D8%A1+%D8%A7%D8%B3%D8%B9%D8%AF+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9!3m4!1s0x1523ef41b7757823:0xd310fc0cc073a6a6!8m2!3d35.1028137!4d36.162411999999996",
         "map_url": "https://www.google.com/maps/place/%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D8%B9%D9%8A%D9%86+%D8%AE%D8%B6%D9%88%D8%B1+%D9%88%D9%81%D8%AF%D8%A7%D8%A1+%D8%A7%D8%B3%D8%B9%D8%AF+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/@35.1028137,36.162411999999996,14z/data=!4m8!1m2!2m1!1s%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D8%B9%D9%8A%D9%86+%D8%AE%D8%B6%D9%88%D8%B1+%D9%88%D9%81%D8%AF%D8%A7%D8%A1+%D8%A7%D8%B3%D8%B9%D8%AF+%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9!3m4!1s0x1523ef41b7757823:0xd310fc0cc073a6a6!8m2!3d35.1028137!4d36.162411999999996",
         "phone": "",
-        "address": "4536+4XF, Al Qadmus, Syria"
+        "address": "4536+4XF, Al Qadmus, Syria",
+        "hours": {
+          "open": "07:00",
+          "close": "17:00",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
       },
       {
         "name": "محل ابوعلي بسام",
@@ -374,7 +451,11 @@
         "rating_contact": "https://www.google.com/maps/place/%D9%85%D8%AD%D9%85%D9%88%D8%AF/@35.1041838,36.162799199999995,14z/data=!4m8!1m2!2m1!1s%D9%85%D8%AD%D9%85%D9%88%D8%AF!3m4!1s0x1523ef8d0a157c8d:0x70bf8d5d6cd4019e!8m2!3d35.1041838!4d36.162799199999995",
         "map_url": "https://www.google.com/maps/place/%D9%85%D8%AD%D9%85%D9%88%D8%AF/@35.1041838,36.162799199999995,14z/data=!4m8!1m2!2m1!1s%D9%85%D8%AD%D9%85%D9%88%D8%AF!3m4!1s0x1523ef8d0a157c8d:0x70bf8d5d6cd4019e!8m2!3d35.1041838!4d36.162799199999995",
         "phone": "",
-        "address": "4537+M4, Al Qadmus, Syria"
+        "address": "4537+M4, Al Qadmus, Syria",
+        "hours": {
+          "open": "07:40",
+          "close": "22:40"
+        }
       },
       {
         "name": "سوبر ماركت القصور",
@@ -456,7 +537,10 @@
         "rating_contact": "https://www.google.com/maps/place/%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%B2%D9%8A%D9%86%D8%A8/@35.1096315,36.1489376,14z/data=!4m8!1m2!2m1!1s%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%B2%D9%8A%D9%86%D8%A8!3m4!1s0x1523ef45a196b83d:0x2a4d96a08ddd8444!8m2!3d35.1096315!4d36.1489376",
         "map_url": "https://www.google.com/maps/place/%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%B2%D9%8A%D9%86%D8%A8/@35.1096315,36.1489376,14z/data=!4m8!1m2!2m1!1s%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%B2%D9%8A%D9%86%D8%A8!3m4!1s0x1523ef45a196b83d:0x2a4d96a08ddd8444!8m2!3d35.1096315!4d36.1489376",
         "phone": "",
-        "address": "445X+VH4, Al Qadmus, Syria"
+        "address": "445X+VH4, Al Qadmus, Syria",
+        "hours": {
+          "allday": true
+        }
       },
       {
         "name": "ميني ماركت علوشي",
@@ -540,7 +624,8 @@
       },
       {
         "name": "مكتبة الفيصل",
-        "phone": "0949071072"
+        "phone": "0949071072",
+        "address": "4526+5QC, Al Qadmus, Syria"
       },
       {
         "name": "مكتبة سما",
@@ -838,11 +923,20 @@
       },
       {
         "name": "كافية الست لميا",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · الدوام من خرائط Google (السبت–الثلاثاء 24 ساعة)",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AA%20%D9%84%D9%85%D9%8A%D8%A7&query_place_id=ChIJrz6KXwDtIxURg7dMkNh0l58",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AA%20%D9%84%D9%85%D9%8A%D8%A7&query_place_id=ChIJrz6KXwDtIxURg7dMkNh0l58",
         "phone": "",
-        "address": "35WQ+V3J, Al Qadmus, Syria"
+        "address": "35WQ+V3J, Al Qadmus, Syria",
+        "hours": {
+          "allday": true,
+          "days": [
+            6,
+            0,
+            1,
+            2
+          ]
+        }
       },
       {
         "name": "كافيتريا شهد العسلhoney comb",
@@ -854,18 +948,21 @@
       },
       {
         "name": "كافيه شام",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "رقم ودوام مأخوذان من خرائط Google — يُرجى التأكيد",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B4%D8%A7%D9%85&query_place_id=ChIJD3awJwDvIxURhSY3z96ULco",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B4%D8%A7%D9%85&query_place_id=ChIJD3awJwDvIxURhSY3z96ULco",
-        "phone": "",
-        "address": "4526+F22، 4526+F22القدموس, Syria"
+        "phone": "0935905769",
+        "address": "4526+F22، 4526+F22القدموس, Syria",
+        "hours": {
+          "allday": true
+        }
       },
       {
         "name": "نيسان café",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "رقم مأخوذ من خرائط Google — يُرجى التأكيد",
         "rating_contact": "https://www.google.com/maps/place/%D9%86%D9%8A%D8%B3%D8%A7%D9%86+caf%C3%A9/@35.101242,36.159911,14z/data=!4m8!1m2!2m1!1s%D9%86%D9%8A%D8%B3%D8%A7%D9%86+caf%C3%A9!3m4!1s0x1523ef00679968bf:0xb5719422aff4db12!8m2!3d35.101242!4d36.159911",
         "map_url": "https://www.google.com/maps/place/%D9%86%D9%8A%D8%B3%D8%A7%D9%86+caf%C3%A9/@35.101242,36.159911,14z/data=!4m8!1m2!2m1!1s%D9%86%D9%8A%D8%B3%D8%A7%D9%86+caf%C3%A9!3m4!1s0x1523ef00679968bf:0xb5719422aff4db12!8m2!3d35.101242!4d36.159911",
-        "phone": "",
+        "phone": "0938009713",
         "address": "4525+GWP, Al Qadmus, Syria"
       },
       {
@@ -923,7 +1020,7 @@
         "phone": "",
         "website": "https://www.instagram.com/selena.cafe2026/",
         "map_url": "https://maps.app.goo.gl/Uyzc2z7CR7dSCNWD9",
-        "address": "مقابل الباب الجنوبي لجامعة الأندلس"
+        "address": "مقابل الباب الجنوبي لجامعة الأندلس (35WQ+XC)"
       },
       {
         "name": "محمصه وضيافه تالا",
@@ -935,7 +1032,7 @@
       },
       {
         "name": "الوسام للضيافة",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · رقم خرائط Google القديم: 043-653828",
         "rating_contact": "https://www.google.com/maps/place/%D8%A7%D9%84%D9%88%D8%B3%D8%A7%D9%85+%D9%84%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9/@35.1021992,36.1622327,14z/data=!4m8!1m2!2m1!1s%D8%A7%D9%84%D9%88%D8%B3%D8%A7%D9%85+%D9%84%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9!3m4!1s0x1523ef52bdf46219:0x5f7660418c4aae81!8m2!3d35.1021992!4d36.1622327",
         "map_url": "https://www.google.com/maps/place/%D8%A7%D9%84%D9%88%D8%B3%D8%A7%D9%85+%D9%84%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9/@35.1021992,36.1622327,14z/data=!4m8!1m2!2m1!1s%D8%A7%D9%84%D9%88%D8%B3%D8%A7%D9%85+%D9%84%D9%84%D8%B6%D9%8A%D8%A7%D9%81%D8%A9!3m4!1s0x1523ef52bdf46219:0x5f7660418c4aae81!8m2!3d35.1021992!4d36.1622327",
         "phone": "",
@@ -1022,16 +1119,16 @@
       },
       {
         "name": "عيادة الدكتور حسام حمامة",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "رقم مأخوذ من خرائط Google — يُرجى التأكيد",
         "specialty": "أسنان",
         "rating_contact": "https://www.google.com/maps/place/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D8%AD%D8%B3%D8%A7%D9%85+%D8%AD%D9%85%D8%A7%D9%85%D8%A9/@35.1007704,36.1608582,14z/data=!4m8!1m2!2m1!1s%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D8%AD%D8%B3%D8%A7%D9%85+%D8%AD%D9%85%D8%A7%D9%85%D8%A9!3m4!1s0x1523ef007edc275f:0xdb227cd122e80146!8m2!3d35.1007704!4d36.1608582",
         "map_url": "https://www.google.com/maps/place/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D8%AD%D8%B3%D8%A7%D9%85+%D8%AD%D9%85%D8%A7%D9%85%D8%A9/@35.1007704,36.1608582,14z/data=!4m8!1m2!2m1!1s%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D8%AD%D8%B3%D8%A7%D9%85+%D8%AD%D9%85%D8%A7%D9%85%D8%A9!3m4!1s0x1523ef007edc275f:0xdb227cd122e80146!8m2!3d35.1007704!4d36.1608582",
-        "phone": "",
+        "phone": "0934434761",
         "address": "4526+885, Al Qadmus, Syria"
       },
       {
         "name": "غيث يوسف",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · رقم خرائط Google القديم: 043-657670",
         "specialty": "أسنان",
         "rating_contact": "https://www.google.com/maps/place/%D8%BA%D9%8A%D8%AB+%D9%8A%D9%88%D8%B3%D9%81/@35.0980872,36.159715399999996,14z/data=!4m8!1m2!2m1!1s%D8%BA%D9%8A%D8%AB+%D9%8A%D9%88%D8%B3%D9%81!3m4!1s0x1523e94b7c1f574d:0xdf467b23388da467!8m2!3d35.0980872!4d36.159715399999996",
         "map_url": "https://www.google.com/maps/place/%D8%BA%D9%8A%D8%AB+%D9%8A%D9%88%D8%B3%D9%81/@35.0980872,36.159715399999996,14z/data=!4m8!1m2!2m1!1s%D8%BA%D9%8A%D8%AB+%D9%8A%D9%88%D8%B3%D9%81!3m4!1s0x1523e94b7c1f574d:0xdf467b23388da467!8m2!3d35.0980872!4d36.159715399999996",
@@ -1040,12 +1137,23 @@
       },
       {
         "name": "العيادة الجراحية وعيادة طب الأسر التخصصية",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم» · الدوام من خرائط Google (الأحد–الخميس، عطلة جمعة وسبت)",
         "specialty": "جراحة عامة",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%88%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%B7%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%D8%A9&query_place_id=ChIJxdnRXSjvIxURjUSOC2BesRU",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%88%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%B7%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%D8%A9&query_place_id=ChIJxdnRXSjvIxURjUSOC2BesRU",
         "phone": "",
-        "address": "4526+825, Al Qadmus, Syria"
+        "address": "4526+825, Al Qadmus, Syria",
+        "hours": {
+          "open": "09:00",
+          "close": "14:00",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
       },
       {
         "name": "عيادة الدكتورة وصال شحود",
@@ -1089,7 +1197,11 @@
         "rating_contact": "https://www.google.com/maps/place/%D9%81%D8%B7%D8%A7%D9%8A%D8%B1+%D8%A7%D9%84%D8%BA%D8%AF%D9%8A%D8%B1/@35.102399399999996,36.1591956,14z/data=!4m8!1m2!2m1!1s%D9%81%D8%B7%D8%A7%D9%8A%D8%B1+%D8%A7%D9%84%D8%BA%D8%AF%D9%8A%D8%B1!3m4!1s0x1523ef21f26b8a1b:0xb4414ac38e7c86fe!8m2!3d35.102399399999996!4d36.1591956",
         "map_url": "https://www.google.com/maps/place/%D9%81%D8%B7%D8%A7%D9%8A%D8%B1+%D8%A7%D9%84%D8%BA%D8%AF%D9%8A%D8%B1/@35.102399399999996,36.1591956,14z/data=!4m8!1m2!2m1!1s%D9%81%D8%B7%D8%A7%D9%8A%D8%B1+%D8%A7%D9%84%D8%BA%D8%AF%D9%8A%D8%B1!3m4!1s0x1523ef21f26b8a1b:0xb4414ac38e7c86fe!8m2!3d35.102399399999996!4d36.1591956",
         "phone": "",
-        "address": "شارع الحمرا بالقرب من القدموس (4525+XM4)"
+        "address": "شارع الحمرا بالقرب من القدموس (4525+XM4)",
+        "hours": {
+          "open": "08:00",
+          "close": "20:00"
+        }
       },
       {
         "name": "مخبز القدموس الآلي",
@@ -1113,7 +1225,19 @@
         "rating_contact": "https://www.google.com/maps/place/%D9%81%D8%B1%D9%88%D8%AC+%D8%A3%D8%A8%D9%88+%D8%AD%D8%B1%D8%A8%D8%A7/@35.0949452,36.1593243,14z/data=!4m8!1m2!2m1!1s%D9%81%D8%B1%D9%88%D8%AC+%D8%A3%D8%A8%D9%88+%D8%AD%D8%B1%D8%A8%D8%A7!3m4!1s0x1523e964b59c698f:0x2ee27e408cd47658!8m2!3d35.0949452!4d36.1593243",
         "map_url": "https://www.google.com/maps/place/%D9%81%D8%B1%D9%88%D8%AC+%D8%A3%D8%A8%D9%88+%D8%AD%D8%B1%D8%A8%D8%A7/@35.0949452,36.1593243,14z/data=!4m8!1m2!2m1!1s%D9%81%D8%B1%D9%88%D8%AC+%D8%A3%D8%A8%D9%88+%D8%AD%D8%B1%D8%A8%D8%A7!3m4!1s0x1523e964b59c698f:0x2ee27e408cd47658!8m2!3d35.0949452!4d36.1593243",
         "phone": "",
-        "address": "35V5+XPG، Unnamed Road, Al Qadmus, Syria"
+        "address": "35V5+XPG، Unnamed Road, Al Qadmus, Syria",
+        "hours": {
+          "open": "09:00",
+          "close": "02:30",
+          "days": [
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
       },
       {
         "name": "فروج أبو علاء",
