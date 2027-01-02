@@ -19,18 +19,18 @@
     <meta name="theme-color" content="#0f4c42">
     <link rel="icon" type="image/png" href="Asset%201.png">
     <link rel="apple-touch-icon" href="Asset%201.png">
-    <script src="shared.js?v=84"></script>
+    <script src="shared.js?v=85"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=84">
-    <script src="portal-features.js?v=84"></script>
-    <script src="hours-editor.js?v=84"></script>
-    <script src="rates.js?v=84"></script>
-    <script src="ratings.js?v=84"></script>
-    <script src="reviews.js?v=84"></script>
-    <script src="submissions.js?v=84"></script>
-    <script src="directory-enhancements.js?v=84"></script>
+    <link rel="stylesheet" href="style.css?v=85">
+    <script src="portal-features.js?v=85"></script>
+    <script src="hours-editor.js?v=85"></script>
+    <script src="rates.js?v=85"></script>
+    <script src="ratings.js?v=85"></script>
+    <script src="reviews.js?v=85"></script>
+    <script src="submissions.js?v=85"></script>
+    <script src="directory-enhancements.js?v=85"></script>
 </head>
 <body>
 
@@ -1035,7 +1035,7 @@
       <div class="form-group" style="margin-top:0.5rem;">
         <fieldset id="reportField" class="extra-fields">
           <legend>ما الذي تريد تعديله؟</legend>
-          <label><input type="checkbox" name="reportFields" value="رقم الهاتف" checked> رقم الهاتف</label>
+          <label><input type="checkbox" name="reportFields" value="رقم الهاتف"> رقم الهاتف</label>
           <label><input type="checkbox" name="reportFields" value="الاسم"> الاسم</label>
           <label><input type="checkbox" name="reportFields" value="العنوان"> العنوان</label>
           <label><input type="checkbox" name="reportFields" value="ساعات الدوام"> ساعات الدوام</label>
@@ -2625,7 +2625,7 @@
         reportingItem = { name, phone };
         document.getElementById('reportItemName').textContent = `${name} (${phone})`;
         document.getElementById('reportNote').value = '';
-        document.querySelectorAll('#reportField input').forEach(input => { input.checked = input.value === 'رقم الهاتف'; });
+        document.querySelectorAll('#reportField input').forEach(input => { input.checked = false; });
         prepareReportCorrections(reportingItem);
         document.getElementById('reportError').classList.remove('form-error-show');
         document.getElementById('reportSuccess').style.display = 'none';
@@ -2692,7 +2692,7 @@
     }
 
     // --- ASYNC DATA LOADING WITH SCHEMA VALIDATION ---
-    const APP_VERSION = 'v84';
+    const APP_VERSION = 'v85';
     async function loadData() {
         try {
             // Cache-busting query defeats GitHub Pages / CDN stale data.json after approval.

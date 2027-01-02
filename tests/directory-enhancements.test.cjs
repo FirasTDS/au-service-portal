@@ -165,7 +165,7 @@ test('new UI hooks, about/legal page, and enhancements module are wired and offl
     for (const id of ['placeDetailModal', 'mapModal', 'eventsModal', 'contributeModal', 'moreModal', 'lightboxModal', 'bottomNav', 'todayMetricsStrip', 'discoveryCarousels', 'announcementsTicker', 'extraFiltersBar', 'serviceHubFilter', 'btnFontScale', 'btnVoiceSearch', 'themeModeMenu']) {
         assert.ok(index.includes(`id="${id}"`), `missing #${id} in index.html`);
     }
-    assert.ok(index.includes('directory-enhancements.js?v=84'));
+    assert.ok(index.includes('directory-enhancements.js?v=85'));
     assert.ok(index.includes('href="about.html#privacy"'));
     assert.ok(about.includes('id="about"') && about.includes('id="contact"') && about.includes('id="terms"') && about.includes('id="privacy"'));
     assert.ok(sw.includes("'about.html'") && sw.includes("'directory-enhancements.js'"));
@@ -212,4 +212,9 @@ test('Plus Code decoder accurately resolves Al-Qadmus short codes offline', () =
     for (const key of ['gaming', 'custom_medical_supplies', 'custom_study_zones', 'custom_gas_fuel', 'custom_paperwork', 'custom_electronics', 'custom_laundry']) {
         assert.ok(pf.includes(`${key}: '<svg`), `missing icon for ${key}`);
     }
+    const index = read('index.html');
+    assert.ok(!index.includes('value="رقم الهاتف" checked'), 'reportModal must not pre-check a default field');
+    assert.ok(index.includes('input.checked = false'), 'openReportModal must leave checkboxes unchecked');
+    const css = read('style.css');
+    assert.match(css, /\.review-dialog\s*\{[^}]*margin\s*:\s*auto/);
 });

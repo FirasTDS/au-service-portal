@@ -366,6 +366,23 @@
         "name": "منقوشة&فرايز",
         "phone": "0959876806",
         "address": "بالسوق قريب المقص مقابل الحلاق طنجور"
+      },
+      {
+        "name": "مطعم العم",
+        "phone": "0939746944",
+        "hours": {
+          "open": "07:00",
+          "close": "21:00",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
       }
     ],
     "supermarkets": [
@@ -667,7 +684,8 @@
         "rating_key_aliases": [
           "0988314600\nالذهبي للطباعه_جنب مكتبة الجامعة"
         ],
-        "address": "جنب مكتبة الجامعة"
+        "address": "مقابل مكتبة الجامعة",
+        "website": "https://www.facebook.com/share/14zMdged7to/"
       }
     ],
     "maintenance": [
@@ -2234,31 +2252,6 @@
         "before": "{\"name\": \"MA Donut shop\", \"note\": \"الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»\", \"rating_contact\": \"https://www.google.com/maps/place/MA+Donut+shop/@35.103549,36.162327,14z/data=!4m8!1m2!2m1!1sMA+Donut+shop!3m4!1s0x1523ef003039bd1b:0xdb0b9334ac978873!8m2!3d35.103549!4d36.162327\", \"map_url\": \"https://www.google.com/maps/place/MA+Donut+shop/@35.103549,36.162327,14z/data=!4m8!1m2!2m1!1sMA+Donut+shop!3m4!1s0x1523ef003039bd1b:0xdb0b9334ac978873!8m2!3d35.103549!4d36.162327\", \"phone\": \"\", \"address\": \"4536+CXW, Al Qadmus, Syria\"}",
         "after": "{\"name\": \"MA Donut shop\", \"note\": \"رابط خريطة إضافي: https://maps.app.goo.gl/sR76kMDL2fEtU4VW8?g_st=ic\", \"rating_contact\": \"https://www.google.com/maps/place/MA+Donut+shop/@35.103549,36.162327,14z/data=!4m8!1m2!2m1!1sMA+Donut+shop!3m4!1s0x1523ef003039bd1b:0xdb0b9334ac978873!8m2!3d35.103549!4d36.162327\", \"map_url\": \"https://www.google.com/maps/place/MA+Donut+shop/@35.103549,36.162327,14z/data=!4m8!1m2!2m1!1sMA+Donut+shop!3m4!1s0x1523ef003039bd1b:0xdb0b9334ac978873!8m2!3d35.103549!4d36.162327\", \"phone\": \"0964683806\", \"address\": \"حي القصور بعد مشفى الحياة ب300 متر بأتجاه السوق (4536+CXW, Al Qadmus, Syria)\", \"hours\": {\"open\": \"15:00\", \"close\": \"00:00\"}, \"rating_key_aliases\": [\"0964683806\\nMA donuts\"]}"
       }
-    },
-    {
-      "id": "audit-2027-01-02-7",
-      "deleted_at": "2027-01-02T02:10:00Z",
-      "type": "service",
-      "category": "restaurants",
-      "item": {
-        "name": "مطعم العم",
-        "phone": "0939746944",
-        "hours": {
-          "open": "07:00",
-          "close": "21:00",
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
-        },
-        "note": "المطعم مغلق نهائياً"
-      },
-      "reason": "المطعم مغلق نهائياً (مؤرشف ويمكن استعادته)"
     },
     {
       "id": "audit-2027-01-02-8",
