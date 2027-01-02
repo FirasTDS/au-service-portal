@@ -290,25 +290,28 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
     const data = JSON.parse(read('data.json'));
     const pharmacies = data.services.pharmacies || [];
     const schedule = data.pharmacies_duty.schedule || [];
-    assert.equal(data.pharmacies_duty.month, 12);
-    assert.equal(data.pharmacies_duty.year, 2026);
+    assert.equal(data.pharmacies_duty.month, 1);
+    assert.equal(data.pharmacies_duty.year, 2027);
     assert.equal(schedule.length, 31);
     assert.deepEqual(
-        schedule.find(item => item.date === '2026-12-10'),
+        schedule.find(item => item.date === '2027-01-04'),
         {
-            date: '2026-12-10',
-            day: 'الخميس',
+            date: '2027-01-04',
+            day: 'الاثنين',
             pharmacy: 'صيدلية رانية محمد',
             phone: '0187555396',
             display_phone: '018-7555396',
             address: 'الشارع الرئيسي مقابل الكراج'
         }
     );
+    assert.equal(schedule[0].pharmacy, 'صيدلية مريم');
+    assert.equal(schedule[25].pharmacy, 'صيدلية سمار أحمد');
+    assert.equal(schedule[30].pharmacy, 'صيدلية سمر حسن');
     assert.ok(data.pharmacies_duty.working_hours);
     assert.ok(data.pharmacies_duty.duty_hours);
     const weekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     schedule.forEach((item, index) => {
-        assert.equal(item.date, `2026-12-${String(index + 1).padStart(2, '0')}`);
+        assert.equal(item.date, `2027-01-${String(index + 1).padStart(2, '0')}`);
         assert.equal(item.day, weekdays[new Date(`${item.date}T00:00:00Z`).getUTCDay()]);
         const pharmacy = pharmacies.find(entry => entry.name === item.pharmacy);
         assert.ok(pharmacy, item.pharmacy);
