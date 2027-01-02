@@ -23,8 +23,9 @@ function setup() {
 test('PWA cache and application data asset versions are refreshed together', () => {
     const sw = fs.readFileSync(path.join(root,'sw.js'),'utf8');
     const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
-    assert.match(sw,/au-portal-v80/);
-    assert.match(html,/const APP_VERSION = 'v80'/);
+    assert.match(sw,/au-portal-v81/);
+    assert.match(html,/const APP_VERSION = 'v81'/);
+    assert.ok(sw.includes("'directory-enhancements.js'") && sw.includes("'about.html'"));
 });
 
 test('manifest has a stable identity, scope, valid icons, and all precached assets exist', async () => {
