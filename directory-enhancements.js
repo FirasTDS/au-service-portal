@@ -26,11 +26,11 @@ let voiceRecognition = null;
 
 const SERVICE_HUBS = [
     { key: 'all', label: 'الكل' },
-    { key: 'health', label: 'الصحة والطوارئ', lists: ['list-emergency', 'list-pharmacies', 'list-clinics', 'list-university'] },
+    { key: 'health', label: 'الصحة والطوارئ', lists: ['list-emergency', 'list-pharmacies', 'list-clinics', 'list-university', 'list-custom_medical_supplies'] },
     { key: 'food', label: 'الطعام والمؤن', lists: ['list-restaurants', 'list-sweets', 'list-supermarkets', 'list-bakeries', 'list-butchers'] },
     { key: 'mobility', label: 'النقل والتوصيل', lists: ['list-taxis', 'list-delivery'] },
-    { key: 'living', label: 'الخدمات اليومية والسكن', lists: ['list-water', 'list-transfers', 'list-maintenance', 'list-rental'] },
-    { key: 'campus', label: 'الدراسة والترفيه', lists: ['list-printing', 'list-gaming'] }
+    { key: 'living', label: 'الخدمات اليومية والسكن', lists: ['list-water', 'list-transfers', 'list-maintenance', 'list-rental', 'list-custom_gas_fuel', 'list-custom_paperwork', 'list-custom_electronics', 'list-custom_laundry'] },
+    { key: 'campus', label: 'الدراسة والترفيه', lists: ['list-printing', 'list-gaming', 'list-custom_study_zones'] }
 ];
 
 const CATEGORY_META = {
@@ -38,6 +38,7 @@ const CATEGORY_META = {
     pharmacies: { label: 'الصيدليات', color: '#059669' },
     clinics: { label: 'الأطباء والعيادات', color: '#0d9488' },
     university: { label: 'عيادات جامعة الأندلس', color: '#0f766e' },
+    custom_medical_supplies: { label: 'مستلزمات طبية', color: '#0e7490' },
     restaurants: { label: 'المطاعم', color: '#ea580c' },
     sweets: { label: 'حلويات وكافيه', color: '#d97706' },
     supermarkets: { label: 'سوبر ماركت', color: '#2563eb' },
@@ -46,7 +47,12 @@ const CATEGORY_META = {
     water: { label: 'صهاريج ومياه', color: '#0284c7' },
     transfers: { label: 'حوالات وشحن طرود', color: '#7c3aed' },
     printing: { label: 'مكتبات وطباعة', color: '#4f46e5' },
+    custom_study_zones: { label: 'قاعات مطالعة وتدريب', color: '#6366f1' },
     maintenance: { label: 'خدمات وصيانة', color: '#475569' },
+    custom_gas_fuel: { label: 'غاز ومحروقات', color: '#c2410c' },
+    custom_paperwork: { label: 'معاملات وخدمات طلابية', color: '#0369a1' },
+    custom_electronics: { label: 'جوالات وإلكترونيات', color: '#1d4ed8' },
+    custom_laundry: { label: 'مغاسل وخدمات منزلية', color: '#0891b2' },
     taxis: { label: 'تكاسي وموتورات', color: '#ca8a04' },
     delivery: { label: 'ديليفري وتوصيل', color: '#16a34a' },
     rental: { label: 'مكاتب الإيجار', color: '#0891b2' },
@@ -157,6 +163,78 @@ function validLatLng(lat, lng) {
     return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 }
 
+// Open Location Code (Plus Code) deterministic decoder — recovers short codes around Al-Qadmus offline.
+const OLC_ALPHABET = '23456789CFGHJMPQRVWX';
+const OLC_PAIR_RESOLUTIONS = [20, 1, 0.05, 0.0025, 0.000125];
+const OLC_REF_LAT = 35.102;
+const OLC_REF_LNG = 36.162;
+
+function decodeFullPlusCode(code) {
+    const clean = String(code || '').toUpperCase().replace(/\+/g, '').replace(/0/g, '');
+    if (clean.length < 2) return null;
+    let lat = 0, lng = 0;
+    let latPlace = 20, lngPlace = 20;
+    const pairLen = Math.min(clean.length, 10);
+    for (let i = 0; i < pairLen; i += 2) {
+        const dLat = OLC_ALPHABET.indexOf(clean[i]);
+        const dLng = OLC_ALPHABET.indexOf(clean[i + 1]);
+        if (dLat < 0 || dLng < 0) return null;
+        latPlace = OLC_PAIR_RESOLUTIONS[i / 2];
+        lngPlace = latPlace;
+        lat += dLat * latPlace;
+        lng += dLng * lngPlace;
+    }
+    let latRes = latPlace, lngRes = lngPlace;
+    for (let i = 10; i < clean.length && i < 15; i++) {
+        const d = OLC_ALPHABET.indexOf(clean[i]);
+        if (d < 0) return null;
+        latRes /= 5;
+        lngRes /= 4;
+        lat += Math.floor(d / 4) * latRes;
+        lng += (d % 4) * lngRes;
+    }
+    return { lat: lat - 90 + latRes / 2, lng: lng - 180 + lngRes / 2 };
+}
+
+function encodeOlcPrefix(lat, lng, len = 4) {
+    let aLat = Math.min(90 - 1e-9, Math.max(-90, lat)) + 90;
+    let aLng = Math.min(180 - 1e-9, Math.max(-180, lng)) + 180;
+    let out = '';
+    for (let i = 0; i < len / 2; i++) {
+        const r = OLC_PAIR_RESOLUTIONS[i];
+        const dLat = Math.floor(aLat / r);
+        const dLng = Math.floor(aLng / r);
+        out += OLC_ALPHABET[dLat] + OLC_ALPHABET[dLng];
+        aLat -= dLat * r;
+        aLng -= dLng * r;
+    }
+    return out;
+}
+
+function decodePlusCode(rawText, refLat = OLC_REF_LAT, refLng = OLC_REF_LNG) {
+    const match = String(rawText || '').toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{2,8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
+    if (!match) return null;
+    const token = match[1];
+    const sep = token.indexOf('+');
+    let full = token;
+    if (sep < 8) {
+        const prefixLen = 8 - sep;
+        const prefix = encodeOlcPrefix(refLat, refLng, prefixLen);
+        full = prefix + token;
+        const decoded = decodeFullPlusCode(full);
+        if (!decoded) return null;
+        const res = OLC_PAIR_RESOLUTIONS[Math.max(0, prefixLen / 2 - 1)];
+        let lat = decoded.lat, lng = decoded.lng;
+        if (refLat + res / 2 < lat) lat -= res;
+        else if (refLat - res / 2 > lat) lat += res;
+        if (refLng + res / 2 < lng) lng -= res;
+        else if (refLng - res / 2 > lng) lng += res;
+        return validLatLng(lat, lng) ? { lat: Number(lat.toFixed(7)), lng: Number(lng.toFixed(7)), source: 'plus_code' } : null;
+    }
+    const decoded = decodeFullPlusCode(full);
+    return decoded && validLatLng(decoded.lat, decoded.lng) ? { lat: Number(decoded.lat.toFixed(7)), lng: Number(decoded.lng.toFixed(7)), source: 'plus_code' } : null;
+}
+
 function extractItemCoords(item) {
     if (!item || typeof item !== 'object') return null;
     if (item.lat !== undefined && item.lng !== undefined) {
@@ -180,6 +258,9 @@ function extractItemCoords(item) {
             const lat = Number(q[1]), lng = Number(q[2]);
             if (validLatLng(lat, lng)) return { lat, lng, source: 'map_url' };
         }
+    }
+    if (typeof item.address === 'string' && item.address.includes('+')) {
+        return decodePlusCode(item.address);
     }
     return null;
 }
