@@ -104,7 +104,7 @@
                         <button onclick="handleAdminLogout()" class="btn-secondary" style="font-size: 0.75rem;">
                             تسجيل خروج
                         </button>
-                        <button onclick="saveAndPushToGitHub()" id="btnPushGitHub" class="btn-accent">
+                        <button onclick="saveAndPushToGitHub(true)" id="btnPushGitHub" class="btn-accent">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                             <span>حفظ ونشر التعديلات إلى الموقع الآن</span>
                         </button>
@@ -123,7 +123,36 @@
                 </div>
 
                 <div id="publishStatus" class="status-box"></div>
+                <button type="button" id="verifyPublishedSchedules" class="btn-secondary" onclick="verifyLiveSchedules()" hidden>تحقق من ظهور الجداول على الموقع</button>
+                <p id="scheduleLiveStatus" role="status"></p>
             </div>
+
+            <section class="admin-card" aria-labelledby="schedulePublishTitle">
+                <h3 id="schedulePublishTitle">نشر جداول المناوبات والعيادات</h3>
+                <form id="scheduleUploadForm" class="schedule-upload">
+                    <label>نوع الجدول
+                        <select id="scheduleKind" class="form-input">
+                            <option value="pharmacies_duty">الصيدليات المناوبة</option>
+                            <option value="university_clinics">عيادات مشفى الأندلس الجامعي</option>
+                        </select>
+                    </label>
+                    <label>شهر الجدول <input id="schedulePeriod" class="form-input" type="month" required></label>
+                    <label>مصدر الجدول <input id="scheduleSource" class="form-input" maxlength="240" required placeholder="مثال: جدول المناوبات الصادر عن نقابة الصيادلة"></label>
+                    <label>رفع ملف جدول (.tsv) <input id="scheduleFile" class="form-input" type="file" accept=".tsv,text/tab-separated-values,.txt"></label>
+                    <label class="schedule-upload-wide">أو الصق خلايا الجدول من برنامج الجداول
+                        <textarea id="scheduleRows" class="form-input" rows="5" required aria-describedby="scheduleFormat"></textarea>
+                    </label>
+                    <p id="scheduleFormat" class="contact-note schedule-upload-wide"></p>
+                    <div class="schedule-upload-actions schedule-upload-wide">
+                        <button type="button" class="btn-secondary" id="downloadScheduleTemplate">تنزيل نموذج فارغ</button>
+                        <button type="button" class="btn-secondary" id="downloadSchedule">تنزيل الجدول الحالي</button>
+                        <button type="submit" class="btn-primary">معاينة وفحص</button>
+                        <button type="button" class="btn-accent" id="stageSchedule" disabled>اعتماد الجدول للحفظ</button>
+                    </div>
+                </form>
+                <p id="schedulePreviewStatus" role="status"></p>
+                <ol id="schedulePreview" class="schedule-preview" hidden></ol>
+            </section>
 
             <!-- LIVE STUDENT SUGGESTIONS & REPORTS INBOX -->
             <div class="admin-card">
@@ -366,6 +395,12 @@
                         <label class="form-label" for="editNote">ملاحظة إضافية / ساعات ومواعيد العمل</label>
                         <input type="text" id="editNote" class="form-input" placeholder="مثال: يفتح من 11 صباحاً حتى 1 ليلاً / توصيل للسكن">
                     </div>
+                    <fieldset id="editConfirmations" hidden>
+                        <legend>تم التأكد اليوم من</legend>
+                        <label><input type="checkbox" value="phone"> الرقم</label>
+                        <label><input type="checkbox" value="hours"> الدوام</label>
+                        <label data-confirm-fee><input type="checkbox" value="fee"> الأجرة</label>
+                    </fieldset>
                     <div class="form-group">
                         <label class="form-label">أوقات الدوام (اختياري)</label>
                         <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
@@ -565,6 +600,12 @@
             sessionToken = null;
             remoteSha = null;
             adminData = { services: { restaurants: [], supermarkets: [], sweets: [] }, transport: [] };
+            stagedSchedules = {};
+            publishedSchedules = undefined;
+            scheduleForm.reset();
+            resetSchedulePreview();
+            document.getElementById('verifyPublishedSchedules').hidden = true;
+            document.getElementById('scheduleLiveStatus').textContent = '';
             document.getElementById('dashboardSection').style.display = 'none';
             document.getElementById('authSection').style.display = 'block';
             showToast('تم تسجيل الخروج بنجاح.');
@@ -871,6 +912,10 @@
 
             modal.classList.add('modal-open');
             fillExtraFields('edit', type === 'service' ? adminData.services[p1][p2] : adminData.transport[p1].items[p2]);
+            const confirmationFields = document.getElementById('editConfirmations');
+            confirmationFields.hidden = type !== 'service' || !['pharmacies','taxis','delivery'].includes(p1);
+            for (const input of confirmationFields.querySelectorAll('input')) input.checked = false;
+            confirmationFields.querySelector('[data-confirm-fee]').hidden = p1 === 'pharmacies';
             setTimeout(() => { if (modal.classList.contains('modal-open')) editName.focus(); }, 0);
         }
 
@@ -926,6 +971,14 @@
                         target.hours = hours;
                     } else {
                         delete target.hours;
+                    }
+                    if (['pharmacies','taxis','delivery'].includes(cat)) {
+                        const values = directoryConfirmationValues(target);
+                        for (const input of document.querySelectorAll('#editConfirmations input:checked')) {
+                            if (!values[input.value]) continue;
+                            target.confirmations ||= {};
+                            target.confirmations[input.value] = { date:damascusDate(), value:structuredClone(values[input.value]) };
+                        }
                     }
                 }
             } else if (type === 'transport') {
@@ -1052,7 +1105,127 @@
         }
 
         // --- SAVE AND PUSH TO GITHUB ---
-        async function saveAndPushToGitHub() {
+        const scheduleForm = document.getElementById('scheduleUploadForm');
+        const scheduleRows = document.getElementById('scheduleRows');
+        const scheduleKind = document.getElementById('scheduleKind');
+        const previewStatus = document.getElementById('schedulePreviewStatus');
+        const previewList = document.getElementById('schedulePreview');
+        const stageScheduleButton = document.getElementById('stageSchedule');
+        let stagedSchedules = {};
+        let publishedSchedules;
+
+        function resetSchedulePreview() {
+            stageScheduleButton.disabled = true;
+            previewList.hidden = true;
+            previewList.replaceChildren();
+            previewStatus.textContent = '';
+            document.getElementById('scheduleFormat').textContent = scheduleKind.value === 'pharmacies_duty'
+                ? 'اختر الشهر ثم نزّل النموذج الفارغ لتعبئة جميع أيامه. الأعمدة: التاريخ (YYYY-MM-DD)، اسم الصيدلية كما في الدليل، الهاتف. احفظ الملف بترميز UTF-8 وبفواصل تبويب (TSV).'
+                : 'الأعمدة: العيادة، السبت، الأحد، الاثنين، الثلاثاء، الأربعاء. اترك أيام الدوام الفارغة كما هي واحذف صفوف العيادات غير المدرجة هذا الشهر. احفظ الملف بترميز UTF-8 وبفواصل تبويب (TSV).';
+        }
+        function readSchedulePreview() {
+            return prepareMonthlySchedule(scheduleKind.value, document.getElementById('schedulePeriod').value,
+                document.getElementById('scheduleSource').value, scheduleRows.value, adminData);
+        }
+        scheduleForm.addEventListener('input', resetSchedulePreview);
+        resetSchedulePreview();
+        document.getElementById('scheduleFile').addEventListener('change', async event => {
+            const input = event.target;
+            const file = input.files[0];
+            if (!file) return;
+            try {
+                if (file.size > 150000) throw new Error('ملف الجدول أكبر من الحد المسموح.');
+                const text = await file.text();
+                if (input.files[0] !== file) return;
+                scheduleRows.value = text;
+                resetSchedulePreview();
+            } catch (error) {
+                previewStatus.textContent = error.message;
+            } finally {
+                if (input.files[0] === file) input.value = '';
+            }
+        });
+        scheduleForm.addEventListener('submit', event => {
+            event.preventDefault();
+            resetSchedulePreview();
+            try {
+                const draft = readSchedulePreview();
+                const dayLabels = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء'];
+                for (const row of draft.schedule) {
+                    const entry = document.createElement('li');
+                    entry.textContent = row.date
+                        ? `${row.date} · ${row.day} · ${row.pharmacy} · ${row.display_phone} · ${row.address}`
+                        : `${row.clinic} — ${scheduleClinicDays.map((day, i) => `${dayLabels[i]}: ${row[day] || '—'}`).join(' · ')}`;
+                    previewList.append(entry);
+                }
+                previewStatus.textContent = `${draft.period} · ${draft.schedule.length} صف · المصدر: ${draft.source}`;
+                previewList.hidden = false;
+                stageScheduleButton.disabled = false;
+            } catch (error) {
+                previewStatus.textContent = error.message;
+            }
+        });
+        stageScheduleButton.addEventListener('click', () => {
+            try {
+                const draft = readSchedulePreview();
+                stagedSchedules[scheduleKind.value] = draft;
+                stageScheduleButton.disabled = true;
+                previewStatus.textContent = 'تم اعتماد المسودة. اضغط «حفظ ونشر» لإرسالها إلى المستودع.';
+                document.getElementById('btnPushGitHub').focus();
+            } catch (error) {
+                previewStatus.textContent = error.message;
+            }
+        });
+        function downloadMonthlySchedule(template) {
+            const kind = scheduleKind.value;
+            const pharmacy = kind === 'pharmacies_duty';
+            const rows = [pharmacy ? ['date','pharmacy','phone'] : ['clinic', ...scheduleClinicDays]];
+            if (template && pharmacy) {
+                const periodInput = document.getElementById('schedulePeriod');
+                if (!periodInput.reportValidity()) return;
+                const [year, month] = periodInput.value.split('-').map(Number);
+                const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+                for (let day = 1; day <= days; day++) rows.push([`${periodInput.value}-${String(day).padStart(2, '0')}`, '', '']);
+            } else {
+                for (const row of adminData[kind]?.schedule || []) {
+                    rows.push(pharmacy ? [row.date, row.pharmacy, row.phone]
+                        : [row.clinic, ...scheduleClinicDays.map(day => template ? '' : row[day])]);
+                }
+            }
+            const text = rows.map(row => row.map(value => String(value ?? '').replace(/[\t\r\n]/g, ' ')).join('\t')).join('\r\n');
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob(['\uFEFF', text], {type:'text/tab-separated-values;charset=utf-8'}));
+            link.download = `${kind}${template ? '-template' : ''}.tsv`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+        document.getElementById('downloadScheduleTemplate').addEventListener('click', () => downloadMonthlySchedule(true));
+        document.getElementById('downloadSchedule').addEventListener('click', () => downloadMonthlySchedule(false));
+
+        async function verifyLiveSchedules() {
+            const expected = publishedSchedules;
+            const status = document.getElementById('scheduleLiveStatus');
+            const button = document.getElementById('verifyPublishedSchedules');
+            if (!expected || button.disabled) return;
+            button.disabled = true;
+            status.textContent = 'جارٍ التحقق من النسخة الظاهرة على موقع الطلاب…';
+            try {
+                const response = await fetch(`https://qadmus.smsa.sy/data.json?verifySchedules=${Date.now()}`, {cache:'no-store', signal:AbortSignal.timeout(8000)});
+                if (!response.ok) throw new Error('Public schedule unavailable');
+                const live = await response.json();
+                const matches = Object.entries(expected).every(([key, value]) => JSON.stringify(live[key]) === value);
+                if (expected === publishedSchedules) {
+                    status.textContent = matches ? 'تم التحقق: الجداول المحفوظة ظاهرة الآن على موقع الطلاب.'
+                        : 'تم الحفظ على GitHub. النسخة الجديدة غير ظاهرة على موقع الطلاب بعد؛ أعد التحقق لاحقاً.';
+                }
+            } catch {
+                if (expected === publishedSchedules) status.textContent = 'تم الحفظ على GitHub، لكن تعذّر التحقق من الموقع الآن.';
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function saveAndPushToGitHub(includeSchedules = false) {
             if (!sessionToken) {
                 alert('الجلسة غير موثقة. يرجى تسجيل الدخول أولاً.');
                 return;
@@ -1068,6 +1241,14 @@
             btn.disabled = true;
 
             try {
+                const schedules = includeSchedules ? {...stagedSchedules} : {};
+                if (schedules.pharmacies_duty) {
+                    const {period, source, schedule} = schedules.pharmacies_duty;
+                    const rows = schedule.map(row => [row.date, row.pharmacy, row.phone].join('\t')).join('\n');
+                    schedules.pharmacies_duty = prepareMonthlySchedule('pharmacies_duty', period, source, rows, adminData);
+                }
+                if (schedules.university_clinics) schedules.university_clinics = {...schedules.university_clinics, updated_at:damascusDate()};
+                const dataToPublish = {...adminData, ...schedules};
                 // Ensure latest sha
                 const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}`, {
                     headers: {
@@ -1082,7 +1263,7 @@
                 const currentSha = remoteSha;
 
                 // Prepare clean JSON string
-                const jsonText = JSON.stringify(adminData, null, 2);
+                const jsonText = JSON.stringify(dataToPublish, null, 2);
 
                 // Safe UTF-8 to Base64 encoding
                 const utf8Bytes = new TextEncoder().encode(jsonText);
@@ -1120,7 +1301,16 @@
                     <span>🎉 تم الحفظ والنشر بنجاح على GitHub!</span>
                     <br><small>Commit: <code>${result.commit.sha.substring(0, 7)}</code> — ستظهر التعديلات بعد اكتمال نشر GitHub Pages وتحديث الصفحة.</small>
                 `;
-                showToast('🎉 تم النشر بنجاح على الموقع!');
+                if (Object.keys(schedules).length) {
+                    Object.assign(adminData, schedules);
+                    stagedSchedules = {};
+                    renderAdminLists();
+                    previewStatus.textContent = 'تم حفظ الجداول المعتمدة على GitHub.';
+                }
+                publishedSchedules = Object.fromEntries(['pharmacies_duty','university_clinics'].filter(key => adminData[key]).map(key => [key, JSON.stringify(adminData[key])]));
+                document.getElementById('verifyPublishedSchedules').hidden = !Object.keys(publishedSchedules).length;
+                showToast('تم الحفظ على GitHub.');
+                if (Object.keys(schedules).length) void verifyLiveSchedules();
                 return true;
             } catch (err) {
                 statusBox.className = 'status-box show status-box-error';

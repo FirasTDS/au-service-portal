@@ -768,6 +768,21 @@ body {
 .partner-names a.partner-name:hover, .collaboration-credit strong a:hover { text-decoration:underline; }
 .developer-credit { margin:.5rem 0 .85rem; color:var(--color-slate-600); font-size:.8rem; line-height:1.8; }
 .developer-credit a { color:inherit; text-decoration:underline; }
+.priority-links { display:grid; grid-template-columns:repeat(4, max-content); gap:.5rem; margin:0 0 1rem; }
+.priority-links > * { justify-content:center; min-height:44px; }
+#section-duty-pharmacy, #transportCategoriesTitle, #browseStatus { scroll-margin-top:8.5rem; }
+.contact-confirmations { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .65rem; margin-top:.45rem; font-size:.75rem; color:var(--color-slate-600); }
+.contact-confirmations button { min-height:44px; }
+.schedule-upload { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; margin:.75rem 0; }
+.schedule-upload label { display:grid; gap:.35rem; min-width:0; }
+.schedule-upload-wide { grid-column:1/-1; }
+.schedule-upload-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.schedule-preview { max-height:18rem; overflow:auto; padding-inline-start:1.5rem; }
+.schedule-preview li { margin-block:.35rem; }
+@media (max-width:599px) {
+  .priority-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .schedule-upload { grid-template-columns:minmax(0,1fr); }
+}
 .collaboration-logo { display:block; width:min(100%, 260px); height:auto; margin:.65rem auto 0; object-fit:contain; }
 .admin-reference-links { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-start; gap:.75rem; padding-top:.75rem; border-top:1px solid var(--color-slate-200); }
 .admin-publish-actions { flex-wrap:wrap; align-items:stretch; }

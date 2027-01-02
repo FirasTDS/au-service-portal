@@ -286,56 +286,77 @@ test('delivery approval keeps structured details without exposing receipt marker
     assert.ok(!result.newItem.note.includes('[طلب:'));
 });
 
-test('pharmacies directory lists every duty pharmacy once with address and phone', () => {
+test('published pharmacy schedule covers its entire month and the directory has valid contacts', () => {
     const data = JSON.parse(read('data.json'));
     const pharmacies = data.services.pharmacies || [];
     const schedule = data.pharmacies_duty.schedule || [];
-    assert.equal(data.pharmacies_duty.month, 1);
-    assert.equal(data.pharmacies_duty.year, 2027);
-    assert.equal(schedule.length, 31);
-    assert.deepEqual(
-        schedule.find(item => item.date === '2027-01-04'),
-        {
-            date: '2027-01-04',
-            day: 'الاثنين',
-            pharmacy: 'صيدلية رانية محمد',
-            phone: '0187555396',
-            display_phone: '018-7555396',
-            address: 'الشارع الرئيسي مقابل الكراج'
-        }
-    );
-    assert.equal(schedule[0].pharmacy, 'صيدلية مريم');
-    assert.equal(schedule[25].pharmacy, 'صيدلية سمار أحمد');
-    assert.equal(schedule[30].pharmacy, 'صيدلية سمر حسن');
+    const { year, month, period, source, updated_at } = data.pharmacies_duty;
+    assert.equal(period, `${year}-${String(month).padStart(2, '0')}`);
+    assert.ok(source && /^\d{4}-\d{2}-\d{2}$/.test(updated_at));
+    assert.equal(schedule.length, new Date(Date.UTC(year, month, 0)).getUTCDate());
     assert.ok(data.pharmacies_duty.working_hours);
     assert.ok(data.pharmacies_duty.duty_hours);
+    const ctx = setup({services:{},transport:[]});
     const weekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     schedule.forEach((item, index) => {
-        assert.equal(item.date, `2027-01-${String(index + 1).padStart(2, '0')}`);
+        assert.equal(item.date, `${period}-${String(index + 1).padStart(2, '0')}`);
         assert.equal(item.day, weekdays[new Date(`${item.date}T00:00:00Z`).getUTCDay()]);
-        const pharmacy = pharmacies.find(entry => entry.name === item.pharmacy);
-        assert.ok(pharmacy, item.pharmacy);
-        assert.equal(item.phone, pharmacy.phone, `${item.date}: schedule contact is stale`);
+        assert.ok(item.pharmacy, item.date);
+        assert.equal(ctx.normalizeContactInput(item.phone).error, '', item.date);
         assert.equal(item.display_phone.replace(/-/g, ''), item.phone, item.date);
-        assert.equal(item.address, pharmacy.address, `${item.date}: schedule address is stale`);
-        assert.ok(!item.phone.startsWith('043'), item.date);
-        assert.ok(!item.address.includes('دوتر'), item.date);
     });
-    const names = new Set(schedule.map(item => item.pharmacy));
-    assert.ok(pharmacies.length >= names.size);
     assert.equal(new Set(pharmacies.map(item => item.name)).size, pharmacies.length);
-    const ctx = setup({services:{},transport:[]});
     for (const item of pharmacies) {
         assert.ok(item.address && item.address.trim(), item.name);
         if (item.phone) assert.equal(ctx.normalizeContactInput(item.phone).error, '', item.phone);
         else assert.ok(/^https?:\/\//i.test(item.link || item.map_url || item.website || '') || (item.note || '').includes('الرقم غير متوفر'), item.name + ' needs contact or an explicit unavailable-number notice');
     }
-    for (const name of names) {
-        assert.ok(pharmacies.some(item => item.name === name), name);
-    }
     const index = read('index.html');
     assert.ok(index.includes('list-pharmacies') && index.includes('صيدليات القدموس'));
     assert.ok(index.includes('pharmacyHoursInfo') && index.includes('ساعات المناوبة'));
+});
+
+test('monthly pharmacy preview validates complete dates and directory contacts', () => {
+    const pharmacy = { name:'صيدلية اختبار', phone:'0187555396', address:'عنوان الاختبار' };
+    const data = { services:{ pharmacies:[pharmacy] } };
+    const ctx = setup(data);
+    const rows = Array.from({length:29}, (_, i) => `2028-02-${String(i + 1).padStart(2, '0')}\t${pharmacy.name}\t018-7555396`);
+    const prepare = rows => ctx.prepareMonthlySchedule('pharmacies_duty', '2028-02', 'صورة الجدول', rows.join('\n'), data);
+    const schedule = prepare([...rows].reverse());
+    assert.equal(schedule.schedule.length, 29);
+    assert.equal(schedule.schedule[0].day, 'الثلاثاء');
+    assert.equal(schedule.schedule[0].address, pharmacy.address);
+    assert.equal(schedule.source, 'صورة الجدول');
+    assert.throws(() => prepare(rows.slice(1)), /2028-02-01/);
+    assert.throws(() => prepare([...rows, rows[0]]), /مكررة/);
+    assert.throws(() => prepare([rows[0].replace('018-', '043-'), ...rows.slice(1)]), /لا يطابقان/);
+    assert.throws(() => prepare([...rows, rows[0].replace('-01', '-30')]), /تاريخاً صالحاً/);
+    assert.equal(data.pharmacies_duty, undefined);
+});
+
+test('hospital preview preserves working days and blank cells without replacing contact details', () => {
+    const data = { university_clinics:{ phone:'0942200443', hours:'8–12' } };
+    const ctx = setup(data);
+    const prepare = rows => ctx.prepareMonthlySchedule('university_clinics', '2027-02', 'جدول المشفى', rows, data);
+    const schedule = prepare('clinic\tsaturday\tsunday\tmonday\ttuesday\twednesday\nالعيادة أ\tد. سالم\t\tد. ميس\t\t');
+    assert.equal(schedule.phone, '0942200443');
+    assert.equal(schedule.schedule[0].monday, 'د. ميس');
+    assert.equal(schedule.schedule[0].sunday, null);
+    assert.throws(() => prepare('العيادة أ\t\t'), /طبيباً/);
+    assert.throws(() => prepare('العيادة أ\tد. سالم\nالعيادة أ\tد. ميس'), /مكررة/);
+});
+
+test('directory confirmation is shown only when the confirmed field still matches', () => {
+    const ctx = setup({});
+    const item = { phone:'0187555396', delivery:{fee:'750'}, confirmations:{
+        phone:{date:'2027-01-02', value:'0187555396'},
+        fee:{date:'2027-01-02', value:'600'}
+    }};
+    const html = ctx.directoryConfirmationHtml(item, 'delivery', 'بلّغ عن خطأ');
+    assert.match(html, /الرقم: <time/);
+    assert.match(html, /الأجرة: غير مؤكد/);
+    assert.match(html, /بلّغ عن خطأ/);
+    assert.equal(ctx.directoryConfirmationHtml(item, 'restaurants', ''), '');
 });
 
 test('academic guide is linked from the portal, branded, and available offline', () => {
@@ -439,11 +460,11 @@ test('report modal specifies which info is wrong and submits it with the report'
     assert.ok(notes.includes('الاسم ناقص'), notes);
 });
 
-test('university hospital schedule imports with 18 clinics and weekday lookups', () => {
+test('university hospital schedule supports published clinics and weekday lookups', () => {
     const data = JSON.parse(read('data.json'));
     const duty = data.university_clinics;
     assert.ok(duty && duty.hospital.includes('الأندلس'));
-    assert.equal(duty.schedule.length, 18);
+    assert.ok(duty.schedule.length && /^\d{4}-\d{2}$/.test(duty.period));
     for (const row of duty.schedule) {
         assert.ok(row.clinic, 'clinic name');
         assert.ok(['saturday', 'sunday', 'monday', 'tuesday', 'wednesday'].some(k => row[k]), row.clinic);
@@ -459,7 +480,8 @@ test('university hospital schedule imports with 18 clinics and weekday lookups',
     assert.equal(ctx.universityWeekdayKey(new Date('2026-10-19T10:00:00+03:00')), 'monday');
     const sat = ctx.getTodayUniversityClinics(new Date('2026-10-17T10:00:00+03:00'));
     assert.equal(sat.closed, false);
-    assert.ok(sat.entries.length > 0 && sat.entries.every(e => e.clinic && e.doctor));
+    assert.equal(sat.entries.length, duty.schedule.filter(row => row.saturday).length);
+    assert.ok(sat.entries.every(e => e.clinic && e.doctor));
     assert.equal(ctx.getTodayUniversityClinics(new Date('2026-10-16T10:00:00+03:00')).closed, true);
     assert.equal(ctx.getTodayUniversityClinics(new Date('2026-10-15T10:00:00+03:00')).closed, true);
     assert.ok(index.includes('openUniversityModal') && index.includes('universityScheduleList'));

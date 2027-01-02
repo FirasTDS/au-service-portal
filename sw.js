@@ -1,5 +1,5 @@
 // Cache only this application's public assets, never API calls or credentials.
-const CACHE_NAME = 'au-portal-v80-footer-links';
+const CACHE_NAME = 'au-portal-v80-monthly-schedules';
 const ASSETS_TO_CACHE = ['index.html', 'academic-guide.html', 'academic-guide.css', 'style.css', 'shared.js', 'portal-features.js', 'hours-editor.js', 'rates.js', 'rates.json', 'ratings.js', 'ratings.json', 'data.json', 'manifest.json', 'Asset%201.png', 'Vertical%20Trans.png', 'Horiszontal.png', 'app-logo-192.png', 'app-logo-512.png'];
 ASSETS_TO_CACHE.push('smsa-logo.png', 'smsa-emblem.png', 'union-logo-horizontal.png');
 ASSETS_TO_CACHE.push('submissions.js', 'reviews.js');
@@ -21,6 +21,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.searchParams.has('verifySchedules')) return;
   url.search = '';
   if (url.href === self.registration.scope) url.pathname += 'index.html';
   if (!assetURLs.has(url.href)) return;

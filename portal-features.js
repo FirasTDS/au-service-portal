@@ -1003,6 +1003,7 @@ function initAdminNavigation() {
         ['inbox','الوارد',document.getElementById('suggestionsTableBody').closest('.admin-card')],
         ['records','البيانات والترتيب والاستعادة',records],
         ['add','إضافة جهة',document.getElementById('newName').closest('.admin-card')],
+        ['schedules','الجداول الشهرية',document.getElementById('schedulePublishTitle').closest('section')],
         ['duplicates','مراجعة التكرار',document.getElementById('duplicatesResult').closest('.admin-card')]
     ];
     let nav = document.getElementById('adminNavigation');
@@ -1058,3 +1059,75 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('hashchange', readCategoryLink);
     }
 });
+const scheduleClinicDays = ['saturday', 'sunday', 'monday', 'tuesday', 'wednesday'];
+const scheduleWeekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function damascusDate() {
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Damascus' }).format(new Date());
+}
+
+function prepareMonthlySchedule(kind, period, source, rowsText, data) {
+    if (!/^[2-9]\d{3}-(0[1-9]|1[0-2])$/.test(period) || !source.trim()) {
+        throw new Error('حدّد الشهر واكتب مصدر الجدول.');
+    }
+    const [year, month] = period.split('-').map(Number);
+    const label = new Intl.DateTimeFormat('ar-SY', { month:'long', timeZone:'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
+    const metadata = { period, source:source.trim(), updated_at:damascusDate() };
+    const lines = rowsText.replace(/^\uFEFF/, '').split(/\r\n?|\n/).filter(line => line.trim());
+    if (!lines.length) throw new Error('أضف صفوف الجدول أولاً.');
+    const header = kind === 'pharmacies_duty' ? 'date\tpharmacy\tphone' : `clinic\t${scheduleClinicDays.join('\t')}`;
+    if (lines[0].trim().toLowerCase() === header) lines.shift();
+    if (!lines.length) throw new Error('الجدول لا يحتوي على بيانات.');
+    const seen = new Set();
+    const schedule = lines.map((line, index) => {
+        const cells = line.split('\t').map(cell => cell.trim());
+        const [key, name, phone] = cells;
+        const fail = message => { throw new Error(`صف البيانات ${index + 1}: ${message}`); };
+        if (!key || seen.has(key)) fail('قيمة فارغة أو مكررة في العمود الأول.');
+        seen.add(key);
+        if (kind === 'pharmacies_duty') {
+            const date = new Date(`${key}T00:00:00Z`);
+            if (cells.length !== 3 || !key.startsWith(`${period}-`) || !Number.isFinite(+date) || date.toISOString().slice(0,10) !== key) {
+                fail('أدخل تاريخاً صالحاً في الشهر المحدد، واسم الصيدلية ورقمها.');
+            }
+            const pharmacy = data.services.pharmacies?.find(item => item.name === name);
+            const submitted = normalizeContactInput(phone || '').phones;
+            const directory = normalizeContactInput(pharmacy?.phone || '').phones;
+            if (!pharmacy || submitted.length !== 1 || !directory.includes(submitted[0])) {
+                fail(`الصيدلية أو رقمها لا يطابقان الدليل: ${name || '—'}. راجع بياناتها في الدليل.`);
+            }
+            const number = submitted[0];
+            return {
+                date:key, day:scheduleWeekdays[date.getUTCDay()], pharmacy:name, phone:number,
+                display_phone:number.startsWith('018') ? `018-${number.slice(3)}` : number,
+                address:pharmacy.address || ''
+            };
+        }
+        if (cells.length > 6 || !cells.slice(1).some(Boolean)) fail('أدخل اسم العيادة وطبيباً واحداً على الأقل في أعمدة السبت إلى الأربعاء.');
+        return { clinic:key, ...Object.fromEntries(scheduleClinicDays.map((day, i) => [day, cells[i + 1] || null])) };
+    });
+    if (kind === 'pharmacies_duty') {
+        const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        const missing = Array.from({length:days}, (_, i) => `${period}-${String(i + 1).padStart(2, '0')}`).filter(date => !seen.has(date));
+        if (missing.length) throw new Error(`تواريخ ناقصة: ${missing.join('، ')}`);
+        schedule.sort((a, b) => a.date.localeCompare(b.date));
+        return { ...data.pharmacies_duty, ...metadata, month, year, month_name:label, schedule };
+    }
+    return { ...data.university_clinics, ...metadata, month:`${label} ${year}`, schedule };
+}
+
+function directoryConfirmationValues(item) {
+    return { phone:item.phone || '', hours:item.hours || null, fee:item.delivery?.fee || '' };
+}
+
+function directoryConfirmationHtml(item, category, report) {
+    if (!['pharmacies','taxis','delivery'].includes(category)) return '';
+    const labels = { phone:'الرقم', hours:'الدوام', fee:'الأجرة' };
+    const values = directoryConfirmationValues(item);
+    const fields = Object.keys(labels).filter(key => values[key]).map(key => {
+        const record = item.confirmations?.[key];
+        const verified = record && /^\d{4}-\d{2}-\d{2}$/.test(record.date) && JSON.stringify(record.value) === JSON.stringify(values[key]);
+        return `${labels[key]}: ${verified ? `<time datetime="${record.date}" dir="ltr">${record.date}</time>` : 'غير مؤكد'}`;
+    });
+    return `<div class="contact-confirmations"><span>${fields.join(' · ') || 'لا توجد بيانات مؤكدة'}</span>${report}</div>`;
+}

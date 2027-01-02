@@ -73,14 +73,17 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-inline-end:4px; vertical-align:-2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       <span>روابط الفريق التطوعي</span>
     </button>
-    <a href="academic-guide.html" class="btn-primary">
-      <span>دليل الامتحانات والتقويم</span>
-    </a>
   </div>
 </header>
 
 <!-- MAIN -->
 <main class="container" id="main" style="flex-grow:1;">
+  <nav class="priority-links" aria-label="وصول سريع للخدمات">
+    <button type="button" class="btn-primary" onclick="openDirectoryShortcut('services', 'section-duty-pharmacy')">صيدلية اليوم</button>
+    <button type="button" class="btn-accent" onclick="openEmergencyShortcut()">الطوارئ</button>
+    <button type="button" class="btn-secondary" onclick="openDirectoryShortcut('transport', 'transportCategoriesTitle')">النقل</button>
+    <a href="academic-guide.html" class="btn-secondary">الدليل الأكاديمي</a>
+  </nav>
 
   <!-- PWA OFFLINE INSTALL BANNER -->
   <section id="installCard" class="install-card" aria-label="تثبيت دليل الأندلس">
@@ -776,6 +779,7 @@
       <div style="margin-bottom: 0.85rem;">
          <input type="search" id="universitySearchInput" class="form-input" aria-label="بحث في جدول العيادات" placeholder="🔍 ابحث باسم العيادة أو الدكتور..." oninput="filterUniversityTable()" style="padding: 0.55rem 0.85rem; font-size: 0.825rem;">
       </div>
+      <p id="universityScheduleSource" class="contact-note"></p>
       <div id="universityScheduleList" class="pharmacy-schedule-list" style="max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-left: 0.25rem;">
         <!-- Injected via JavaScript -->
       </div>
@@ -804,7 +808,7 @@
           <label><input type="checkbox" name="reportFields" value="الاسم"> الاسم</label>
           <label><input type="checkbox" name="reportFields" value="العنوان"> العنوان</label>
           <label><input type="checkbox" name="reportFields" value="ساعات الدوام"> ساعات الدوام</label>
-          <label><input type="checkbox" name="reportFields" value="معلومة أخرى"> معلومة أخرى</label>
+          <label><input type="checkbox" name="reportFields" value="معلومة أخرى"> الأجرة أو معلومة أخرى</label>
         </fieldset>
       </div>
       <div id="reportCorrections" class="extra-fields">
@@ -1265,13 +1269,15 @@
     }
 
     // --- ITEM ROW RENDERING (Safe, Escaped, Accessible) ---
-    function createContactRow(item, searchContext = "", favoriteKey = '') {
+    function createContactRow(item, searchContext = "", favoriteKey = '', category = '') {
         const contact = normalizeContactInput(item.link || item.phone);
         const isUrl = Boolean(contact.link);
         const targetUrl = sanitizeUrl(contact.link);
         const nameEscaped = escapeHtml(item.name);
         const phoneEscaped = escapeHtml(contact.value || item.phone || '');
         const searchContextEscaped = escapeHtml(searchContext);
+        const report = `<button type="button" class="btn-secondary btn-report" data-action="report" data-name="${nameEscaped}" data-phone="${escapeHtml(item.phone || item.link || '')}">بلّغ عن خطأ</button>`;
+        const confirmations = category ? directoryConfirmationHtml(item, category, report) : '';
 
         if (isUrl) {
             return `
@@ -1281,6 +1287,7 @@
                     ${item.address ? `<div class="contact-note">📍 ${escapeHtml(item.address)}</div>` : ''}
                     ${item.note ? `<div class="contact-note">${escapeHtml(item.note)}</div>` : ''}
                     ${typeof contactDetailsHtml === 'function' ? contactDetailsHtml(item) : ''}
+                    ${confirmations}
                     ${createStarsHtml(item)}
                 </div>
                 <div class="contact-footer">
@@ -1297,9 +1304,9 @@
                     </div>
                     <div class="contact-tool-actions">
                         ${favoriteKey ? `<button type="button" class="btn-secondary" data-action="toggle-fav" data-key="${escapeHtml(favoriteKey)}" data-name="${nameEscaped}" data-phone="${targetUrl}">إزالة من المفضلة</button>` : ''}
-                        <button type="button" class="btn-icon btn-report" data-action="report" data-name="${nameEscaped}" data-phone="${targetUrl}" title="إبلاغ عن رابط غير صالح" aria-label="إبلاغ عن رابط معطل">
+                        ${confirmations ? '' : `<button type="button" class="btn-icon btn-report" data-action="report" data-name="${nameEscaped}" data-phone="${targetUrl}" title="إبلاغ عن رابط غير صالح" aria-label="إبلاغ عن رابط معطل">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                        </button>
+                        </button>`}
                     </div>
                 </div>
             </div>`;
@@ -1333,6 +1340,7 @@
                 ${addressEscaped ? `<div class="contact-note">📍 ${addressEscaped}</div>` : ''}
                 ${hoursEscaped ? `<div class="contact-note">🕒 ${hoursEscaped}</div>` : ''}
                 ${typeof contactDetailsHtml === 'function' ? contactDetailsHtml(item) : ''}
+                ${confirmations}
                 ${scheduleEscaped ? `
                     <div class="schedule-badge">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1367,10 +1375,10 @@
                     <button type="button" class="btn-icon" data-action="copy" data-phone="${phoneEscaped}" title="نسخ الرقم" aria-label="نسخ رقم ${nameEscaped}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     </button>
-                    <button type="button" class="btn-secondary btn-report report-shortcut" data-action="report" data-name="${nameEscaped}" data-phone="${phoneEscaped}" title="إبلاغ عن رقم مقطوع أو تعديل" aria-label="إبلاغ عن رقم مقطوع">
+                    ${confirmations ? '' : `<button type="button" class="btn-secondary btn-report report-shortcut" data-action="report" data-name="${nameEscaped}" data-phone="${phoneEscaped}" title="إبلاغ عن رقم مقطوع أو تعديل" aria-label="إبلاغ عن رقم مقطوع">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
                         <span class="sr-only">الرقم لا يعمل؟</span>
-                    </button>
+                    </button>`}
                 </div>
             </div>
         </div>`;
@@ -1388,6 +1396,10 @@
     }
 
     // --- TODAY'S ON-DUTY PHARMACY LOGIC ---
+    function scheduleSourceText(schedule) {
+        return `المصدر: ${schedule.source || 'غير مذكور'} · آخر تحديث: ${schedule.updated_at || 'غير مسجل'}`;
+    }
+
     function getTodayDutyPharmacy() {
         const dutyData = portalData.pharmacies_duty;
         if (!dutyData || !dutyData.schedule || dutyData.schedule.length === 0) return null;
@@ -1416,7 +1428,7 @@
         if (!todayDuty) {
             dutySection.style.display = 'block';
             dutyDateLabel.textContent = 'الصيدلية المناوبة — لا تتوفر مناوبة مؤكدة اليوم';
-            dutyContent.textContent = 'يمكنك مراجعة الجدول المتاح والتأكد من الصيدلية هاتفياً.';
+            dutyContent.textContent = `يمكنك مراجعة الجدول المتاح والتأكد من الصيدلية هاتفياً. ${scheduleSourceText(dutyData)}`;
             return;
         }
 
@@ -1444,6 +1456,7 @@
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                 <span>${escapeHtml(todayDuty.address)}</span>
                             </div>
+                            <p class="contact-note">${escapeHtml(scheduleSourceText(dutyData))}</p>
                         </div>
                     </div>
                     <div class="duty-actions">
@@ -1516,8 +1529,8 @@
                 dutyData.working_hours && `ساعات العمل: ${dutyData.working_hours}`,
                 dutyData.duty_hours && `ساعات المناوبة: ${dutyData.duty_hours}`
             ].filter(Boolean);
-            hoursInfo.textContent = hourLines.join(' — ');
-            hoursInfo.hidden = hourLines.length === 0;
+            hoursInfo.textContent = [...hourLines, scheduleSourceText(dutyData)].join(' — ');
+            hoursInfo.hidden = false;
         }
         const todayDuty = getTodayDutyPharmacy();
         const todayDate = todayDuty ? todayDuty.date : '';
@@ -1597,12 +1610,13 @@
             return;
         }
         section.style.display = 'block';
-        const today = getTodayUniversityClinics();
-        const dayName = Object.fromEntries(UNI_DAYS)[today.dayKey] || '';
-        if (label) label.textContent = today.closed
-            ? 'عيادات مشفى الأندلس الجامعي — مغلق اليوم (الخميس والجمعة)'
-            : `عيادات مشفى الأندلس الجامعي اليوم (${dayName}) — ${dutyData.month}`;
-        const chips = today.closed ? '' : today.entries.map(e =>
+        const current = dutyData.period === damascusDate().slice(0, 7);
+        const today = current ? getTodayUniversityClinics() : null;
+        const dayName = Object.fromEntries(UNI_DAYS)[today?.dayKey] || '';
+        if (label) label.textContent = !today ? 'عيادات مشفى الأندلس الجامعي — لا يتوفر جدول مؤكد لهذا الشهر'
+            : today.closed ? 'عيادات مشفى الأندلس الجامعي — مغلق اليوم (الخميس والجمعة)'
+                : `عيادات مشفى الأندلس الجامعي اليوم (${dayName}) — ${dutyData.month}`;
+        const chips = !today || today.closed ? '' : today.entries.map(e =>
             `<span class="admin-badge admin-badge-teal" style="font-size:0.72rem;">${escapeHtml(e.clinic)}: ${escapeHtml(e.doctor)}</span>`
         ).join('');
         content.innerHTML = `
@@ -1612,7 +1626,8 @@
                     <div style="min-width: 0;">
                         <h3 class="duty-pharmacy-name">${escapeHtml(dutyData.hospital)}</h3>
                         <div class="duty-address-row"><span>🕒 ${escapeHtml(dutyData.hours)}</span></div>
-                        <div class="duty-address-row"><span>${today.closed ? 'يستأنف الدوام السبت.' : `اليوم: ${today.entries.length} عيادة`}</span></div>
+                        <div class="duty-address-row"><span>${!today ? `آخر جدول متاح: ${escapeHtml(dutyData.month)}؛ اتصل بالمشفى للتأكد من دوام اليوم.` : today.closed ? 'يستأنف الدوام السبت.' : `اليوم: ${today.entries.length} عيادة`}</span></div>
+                        <p class="contact-note">${escapeHtml(scheduleSourceText(dutyData))}</p>
                     </div>
                 </div>
                 <div class="duty-actions">
@@ -1631,8 +1646,9 @@
         const listContainer = document.getElementById('universityScheduleList');
         if (!listContainer) return;
         document.getElementById('universityModalTitle').textContent = `جدول عيادات مشفى الأندلس الجامعي — ${dutyData.month}`;
+        document.getElementById('universityScheduleSource').textContent = scheduleSourceText(dutyData);
         document.getElementById('universitySearchInput').value = '';
-        const todayKey = universityWeekdayKey();
+        const todayKey = dutyData.period === damascusDate().slice(0, 7) ? universityWeekdayKey() : '';
         listContainer.innerHTML = dutyData.schedule.map(row => {
             const days = UNI_DAYS.filter(([key]) => row[key]);
             const searchable = row.clinic + ' ' + days.map(([key]) => row[key]).join(' ');
@@ -1710,11 +1726,11 @@
         const butchers = portalData.services.butchers || [];
         const university = portalData.services.university || [];
         const taxis = portalData.services.taxis || [];
-        document.getElementById('list-taxis').innerHTML = sortArray(taxis).map(i => createContactRow(i, 'تكاسي تاكسي تكسي موتورات موتور دراجة نقل محلي داخل القدموس')).join('');
+        document.getElementById('list-taxis').innerHTML = sortArray(taxis).map(i => createContactRow(i, 'تكاسي تاكسي تكسي موتورات موتور دراجة نقل محلي داخل القدموس', '', 'taxis')).join('');
         document.getElementById('count-taxis').textContent = taxis.length;
         const delivery = portalData.services.delivery || [];
         const shownDelivery = applyListFilter(delivery, 'kindFilter', 'kindFilterRow', i => i.delivery?.kind, v => kindFilter = v, kindFilter);
-        document.getElementById('list-delivery').innerHTML = sortArray(shownDelivery).map(i => createContactRow(i, 'ديليفري ديلفري توصيل طلبات طعام اكل موتور مشاوير')).join('');
+        document.getElementById('list-delivery').innerHTML = sortArray(shownDelivery).map(i => createContactRow(i, 'ديليفري ديلفري توصيل طلبات طعام اكل موتور مشاوير', '', 'delivery')).join('');
         document.getElementById('count-delivery').textContent = shownDelivery.length;
 
         const emergEl = document.getElementById('list-emergency');
@@ -1725,7 +1741,7 @@
 
         const pharmEl = document.getElementById('list-pharmacies');
         if (pharmEl) {
-            pharmEl.innerHTML = sortArray(pharmacies).map(i => createContactRow(i, "صيدلية صيدليات دواء أدوية علاج عنوان")).join('');
+            pharmEl.innerHTML = sortArray(pharmacies).map(i => createContactRow(i, "صيدلية صيدليات دواء أدوية علاج عنوان", '', 'pharmacies')).join('');
             document.getElementById('count-pharmacies').textContent = pharmacies.length;
         }
 
@@ -1913,6 +1929,25 @@
             activeBtn.setAttribute('aria-selected', 'true');
         }
         filterItems();
+    }
+
+    function openEmergencyShortcut() {
+        document.getElementById('openNowOnly').checked = false;
+        switchTab('services');
+        navigateCategory('list-emergency');
+        const heading = document.getElementById('browseStatus');
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start'});
+    }
+
+    function openDirectoryShortcut(tab, targetId) {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('openNowOnly').checked = false;
+        switchTab(tab);
+        const target = document.getElementById(targetId);
+        target.setAttribute('tabindex', '-1');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
     }
 
     // --- ACCURATE ARABIC SEARCH & VISIBLE-TAB EMPTY STATE ---
