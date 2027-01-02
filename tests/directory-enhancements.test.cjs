@@ -165,7 +165,7 @@ test('new UI hooks, about/legal page, and enhancements module are wired and offl
     for (const id of ['placeDetailModal', 'mapModal', 'eventsModal', 'contributeModal', 'moreModal', 'lightboxModal', 'bottomNav', 'todayMetricsStrip', 'discoveryCarousels', 'announcementsTicker', 'extraFiltersBar', 'serviceHubFilter', 'btnFontScale', 'btnVoiceSearch', 'themeModeMenu']) {
         assert.ok(index.includes(`id="${id}"`), `missing #${id} in index.html`);
     }
-    assert.ok(index.includes('directory-enhancements.js?v=83'));
+    assert.ok(index.includes('directory-enhancements.js?v=84'));
     assert.ok(index.includes('href="about.html#privacy"'));
     assert.ok(about.includes('id="about"') && about.includes('id="contact"') && about.includes('id="terms"') && about.includes('id="privacy"'));
     assert.ok(sw.includes("'about.html'") && sw.includes("'directory-enhancements.js'"));
@@ -188,7 +188,7 @@ test('today metrics handles university clinic entries shape and food map filter 
     });
     ctx.renderTodayMetrics();
     assert.ok(html.includes('صيدلية سمار أحمد'));
-    assert.ok(html.includes('>59<'), 'expected 59 mapped places in metrics strip (map URLs + Plus Codes + explicit)');
+    assert.ok(html.includes('>72<'), 'expected 72 mapped places in metrics strip (map URLs + Plus Codes + explicit)');
     assert.ok(html.includes('>2<'), 'expected 2 university clinics in metrics strip');
     assert.deepEqual([...ctx.categoriesForListId('list-restaurants')], ['restaurants', 'sweets']);
     assert.deepEqual([...ctx.categoriesForListId('list-supermarkets')], ['supermarkets']);
@@ -201,8 +201,8 @@ test('Plus Code decoder accurately resolves Al-Qadmus short codes offline', () =
     const decoded = ctx.decodePlusCode('4526+87V, Al Qadmus, Syria');
     assert.ok(decoded && decoded.source === 'plus_code');
     assert.ok(ctx.haversineKm(decoded.lat, decoded.lng, 35.1008676, 36.1606573) * 1000 < 30);
-    // All 59 mapped entries resolve cleanly
-    assert.equal(ctx.getMappedEntries().length, 59);
+    // All 72 mapped entries resolve cleanly
+    assert.equal(ctx.getMappedEntries().length, 72);
     // Verify 6 new custom categories exist
     for (const key of ['custom_medical_supplies', 'custom_study_zones', 'custom_gas_fuel', 'custom_paperwork', 'custom_electronics', 'custom_laundry']) {
         assert.ok(data.custom_categories[key], `missing custom category ${key}`);
