@@ -299,8 +299,8 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
             date: '2026-12-10',
             day: 'الخميس',
             pharmacy: 'صيدلية رانية محمد',
-            phone: '0437555396',
-            display_phone: '043-7555396',
+            phone: '0187555396',
+            display_phone: '018-7555396',
             address: 'الشارع الرئيسي مقابل الكراج'
         }
     );
@@ -310,6 +310,13 @@ test('pharmacies directory lists every duty pharmacy once with address and phone
     schedule.forEach((item, index) => {
         assert.equal(item.date, `2026-12-${String(index + 1).padStart(2, '0')}`);
         assert.equal(item.day, weekdays[new Date(`${item.date}T00:00:00Z`).getUTCDay()]);
+        const pharmacy = pharmacies.find(entry => entry.name === item.pharmacy);
+        assert.ok(pharmacy, item.pharmacy);
+        assert.equal(item.phone, pharmacy.phone, `${item.date}: schedule contact is stale`);
+        assert.equal(item.display_phone.replace(/-/g, ''), item.phone, item.date);
+        assert.equal(item.address, pharmacy.address, `${item.date}: schedule address is stale`);
+        assert.ok(!item.phone.startsWith('043'), item.date);
+        assert.ok(!item.address.includes('دوتر'), item.date);
     });
     const names = new Set(schedule.map(item => item.pharmacy));
     assert.ok(pharmacies.length >= names.size);

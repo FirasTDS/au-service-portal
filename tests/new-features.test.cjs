@@ -122,8 +122,10 @@ test('confirmed duplicate merges preserve contacts and pharmacy ownership',()=>{
     assert.ok(ali[0].phone.includes('0993160270')&&ali[0].phone.includes('0997645644'));
     assert.equal(entries.find(i=>i.name==='مشفى القدموس الوطني').phone,'');
     assert.equal(entries.find(i=>i.name==='مستوصف القدموس الصحي').phone,'');
-    assert.equal(entries.find(i=>i.name==='صيدلية ديما حسن').phone,'0437553700');
-    assert.equal(entries.find(i=>i.name==='صيدلية رهف خدام').phone,'0437553917');
+    assert.equal(entries.find(i=>i.name==='صيدلية ديما حسن').phone,'0187553700');
+    assert.equal(entries.find(i=>i.name==='صيدلية رهف خدام').phone,'0187553917');
+    assert.equal(entries.find(i=>i.name==='صيدلية ديما حسن').rating_contact,'0437553700');
+    assert.equal(entries.find(i=>i.name==='صيدلية رهف خدام').rating_contact,'0437553917');
     assert.equal(entries.filter(i=>i.phone==='0951460666').length,2);
 });
 test('opaque POST does not claim delivery; receipt in Sheet confirms it',async()=>{
