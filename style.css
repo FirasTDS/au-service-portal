@@ -763,6 +763,9 @@ body {
 }
 .collaboration-credit { margin:.65rem auto; padding:.65rem 1rem; max-width:600px; color:var(--color-slate-700); font-size:.85rem; line-height:1.8; }
 .collaboration-credit strong { color:var(--color-teal-dark); }
+.partner-names a.partner-name, .collaboration-credit strong a { text-decoration:none; }
+.collaboration-credit strong a { color:inherit; }
+.partner-names a.partner-name:hover, .collaboration-credit strong a:hover { text-decoration:underline; }
 .developer-credit { margin:.5rem 0 .85rem; color:var(--color-slate-600); font-size:.8rem; line-height:1.8; }
 .collaboration-logo { display:block; width:min(100%, 260px); height:auto; margin:.65rem auto 0; object-fit:contain; }
 .admin-reference-links { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-start; gap:.75rem; padding-top:.75rem; border-top:1px solid var(--color-slate-200); }
