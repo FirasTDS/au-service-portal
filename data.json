@@ -227,7 +227,8 @@
     "restaurants": [
       {
         "name": "مطعم الفوانيس",
-        "phone": "0956595857"
+        "phone": "0956595857",
+        "note": "مطعم بطابع تراثي في القدموس (esyria.sy)"
       },
       {
         "name": "مطعم الأحمد",
@@ -973,11 +974,11 @@
     "clinics": [
       {
         "name": "الدكتور احمد ماريا",
-        "note": "الرقم غير متوفر — ساهم بإضافته عبر «اقترح رقم»",
+        "note": "د. أحمد مرشد مارية (أمراض قلبية) · جوال منشور بدليل medicalgroupsy.com (أرضي قديم: 656237) — يُرجى التأكيد عند الاتصال",
         "specialty": "قلبية",
         "rating_contact": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%85%D8%A7%D8%B1%D9%8A%D8%A7&query_place_id=ChIJA3YbMwDvIxURScAOOm4n5Uw",
         "map_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%85%D8%A7%D8%B1%D9%8A%D8%A7&query_place_id=ChIJA3YbMwDvIxURScAOOm4n5Uw",
-        "phone": "",
+        "phone": "0992006575",
         "address": "4526+C4J, Al Qadmus, Syria"
       },
       {
