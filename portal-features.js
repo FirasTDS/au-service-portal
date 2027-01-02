@@ -41,6 +41,17 @@ function syncExtraCategories(data, admin = false) {
     return categories;
 }
 
+const EXTRA_CATEGORY_ICONS = {
+    gaming: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>',
+    custom_medical_supplies: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+    custom_study_zones: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    custom_gas_fuel: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    custom_paperwork: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>',
+    custom_electronics: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+    custom_laundry: '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M12 10a3 3 0 0 1 0 6"/><line x1="7" y1="6" x2="7.01" y2="6"/><line x1="11" y1="6" x2="11.01" y2="6"/></svg>'
+};
+const DEFAULT_EXTRA_CATEGORY_ICON = '<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+
 function renderExtraServiceCategories(data, sortItems, renderRow) {
     const categories = syncExtraCategories(data);
     let root = document.getElementById('extraServiceCategories');
@@ -52,9 +63,12 @@ function renderExtraServiceCategories(data, sortItems, renderRow) {
     for (const [key,label] of Object.entries(categories)) {
         const card = document.createElement('div'); card.className = 'category-card'; card.dataset.section = 'services';
         const header = document.createElement('div'); header.className = 'category-header';
+        const titleWrap = document.createElement('div'); titleWrap.className = 'category-title-wrap';
+        titleWrap.innerHTML = EXTRA_CATEGORY_ICONS[key] || DEFAULT_EXTRA_CATEGORY_ICON;
         const title = document.createElement('h3'); title.className = 'category-title'; title.textContent = label;
+        titleWrap.append(title);
         const count = document.createElement('span'); count.className = 'category-count'; count.textContent = (data.services[key] || []).length;
-        header.append(title,count);
+        header.append(titleWrap,count);
         const list = document.createElement('div'); list.className = 'category-items-list'; list.id = 'list-' + key; list.setAttribute('role','list'); list.setAttribute('aria-label',label);
         list.innerHTML = sortItems(data.services[key] || []).map(item => renderRow(item,label)).join('');
         card.append(header,list); root.append(card);
