@@ -15,6 +15,27 @@ function applyPortalTheme(theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
 }
+function getPortalThemeMode() {
+    const saved = portalStorage.get('susa_theme');
+    return ['light', 'dark'].includes(saved) ? saved : 'auto';
+}
+function setPortalThemeMode(mode) {
+    if (mode === 'auto') {
+        portalStorage.remove('susa_theme');
+        applyPortalTheme(themePreference.matches ? 'dark' : 'light');
+    } else if (mode === 'light' || mode === 'dark') {
+        portalStorage.set('susa_theme', mode);
+        applyPortalTheme(mode);
+    }
+    if (typeof updateThemeIcon === 'function') updateThemeIcon(document.documentElement.dataset.theme);
+}
+function applyPortalFontScale(scale) {
+    const normalized = ['lg', 'xl'].includes(scale) ? scale : 'normal';
+    if (normalized === 'normal') delete document.documentElement.dataset.fontScale;
+    else document.documentElement.dataset.fontScale = normalized;
+    return normalized;
+}
+applyPortalFontScale(portalStorage.get('susa_font_scale'));
 const themePreference = window.matchMedia('(prefers-color-scheme: dark)');
 const savedTheme = portalStorage.get('susa_theme');
 applyPortalTheme(['light', 'dark'].includes(savedTheme) ? savedTheme : themePreference.matches ? 'dark' : 'light');

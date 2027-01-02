@@ -19,17 +19,18 @@
     <meta name="theme-color" content="#0f4c42">
     <link rel="icon" type="image/png" href="Asset%201.png">
     <link rel="apple-touch-icon" href="Asset%201.png">
-    <script src="shared.js?v=80"></script>
+    <script src="shared.js?v=81"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=80">
-    <script src="portal-features.js?v=80"></script>
-    <script src="hours-editor.js?v=80"></script>
-    <script src="rates.js?v=80"></script>
-    <script src="ratings.js?v=80"></script>
-    <script src="reviews.js?v=80"></script>
-    <script src="submissions.js?v=80"></script>
+    <link rel="stylesheet" href="style.css?v=81">
+    <script src="portal-features.js?v=81"></script>
+    <script src="hours-editor.js?v=81"></script>
+    <script src="rates.js?v=81"></script>
+    <script src="ratings.js?v=81"></script>
+    <script src="reviews.js?v=81"></script>
+    <script src="submissions.js?v=81"></script>
+    <script src="directory-enhancements.js?v=81"></script>
 </head>
 <body>
 
@@ -48,10 +49,17 @@
       </div>
     </div>
     <div class="nav-actions directory-nav-actions">
-      <button onclick="toggleDarkMode()" id="btnThemeToggle" class="btn-secondary" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
-        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span>المظهر</span>
-      </button>
+      <div class="theme-menu-wrap">
+        <button onclick="toggleThemeMenu(event)" id="btnThemeToggle" class="btn-secondary" aria-label="تبديل المظهر" aria-haspopup="menu" aria-expanded="false" title="تبديل المظهر (تلقائي / فاتح / داكن)">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>المظهر</span>
+        </button>
+        <div id="themeModeMenu" class="theme-mode-menu" role="menu" aria-label="وضع العرض" hidden>
+          <button type="button" role="menuitemradio" data-theme-mode="auto" aria-pressed="true" onclick="chooseThemeMode('auto')"><span>تلقائي (حسب الجهاز)</span><span aria-hidden="true">🖥️</span></button>
+          <button type="button" role="menuitemradio" data-theme-mode="light" aria-pressed="false" onclick="chooseThemeMode('light')"><span>فاتح</span><span aria-hidden="true">☀️</span></button>
+          <button type="button" role="menuitemradio" data-theme-mode="dark" aria-pressed="false" onclick="chooseThemeMode('dark')"><span>داكن</span><span aria-hidden="true">🌙</span></button>
+        </div>
+      </div>
       <button onclick="openModal('suggestModal')" class="btn-accent" aria-label="اقتراح رقم أو خدمة جديدة">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>اقترح خدمة</span>
@@ -67,7 +75,12 @@
 <!-- HERO -->
 <header class="compact-heading container">
   <h1>نافذة خدمية — القدموس</h1>
-  <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+  <div class="header-util-actions">
+    <button type="button" class="btn-secondary font-scale-btn" id="btnFontScale" onclick="cycleFontScale()" aria-label="تغيير حجم الخط" title="تكبير حجم الخط لتسهيل القراءة">Aa</button>
+    <button type="button" class="btn-secondary btn-icon" onclick="sharePortalApp()" aria-label="مشاركة رابط الدليل" title="مشاركة الدليل">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <button type="button" class="btn-secondary" onclick="openContributeModal()">ساهم</button>
     <button type="button" class="btn-secondary" onclick="toggleSuggestionTracker()">متابعة اقتراحاتي</button>
     <button type="button" class="btn-secondary" onclick="openModal('teamLinksModal')" aria-haspopup="dialog" aria-label="روابط الفريق التطوعي">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-inline-end:4px; vertical-align:-2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -82,8 +95,19 @@
     <button type="button" class="btn-primary" onclick="openDirectoryShortcut('services', 'section-duty-pharmacy')">صيدلية اليوم</button>
     <button type="button" class="btn-accent" onclick="openEmergencyShortcut()">الطوارئ</button>
     <button type="button" class="btn-secondary" onclick="openDirectoryShortcut('transport', 'transportCategoriesTitle')">النقل</button>
+    <button type="button" class="btn-secondary" onclick="openMapModal()">الخريطة</button>
     <a href="academic-guide.html" class="btn-secondary">الدليل الأكاديمي</a>
   </nav>
+
+  <!-- ANNOUNCEMENTS TICKER (populated when data.json has announcements) -->
+  <div id="announcementsTicker" class="announcement-ticker" role="region" aria-label="أخبار وتنبيهات الدليل" hidden>
+    <span class="ticker-label">أخبار</span>
+    <div class="ticker-viewport"><div class="ticker-track"></div></div>
+    <button type="button" class="ticker-close" onclick="dismissAnnouncementsTicker()" aria-label="إخفاء الشريط">✕</button>
+  </div>
+
+  <!-- LIVE TODAY METRICS STRIP -->
+  <section id="todayMetricsStrip" class="metrics-strip" aria-label="ملخص اليوم في القدموس"></section>
 
   <!-- PWA OFFLINE INSTALL BANNER -->
   <section id="installCard" class="install-card" aria-label="تثبيت دليل الأندلس">
@@ -145,10 +169,14 @@
             placeholder="ابحث عن مطعم، محافظة، أو رقم..."
             aria-label="بحث في الدليل"
             oninput="filterItems()" autocomplete="off">
+          <button type="button" id="btnVoiceSearch" class="voice-search-btn" aria-label="بحث صوتي" title="بحث صوتي" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
         </div>
         <div class="sort-wrapper">
-          <select id="sortSelect" class="sort-select" onchange="renderAll()" aria-label="ترتيب النتائج">
+          <select id="sortSelect" class="sort-select" onchange="handleSortChange()" aria-label="ترتيب النتائج">
             <option value="rating">التقييم: الأعلى أولاً</option>
+            <option value="nearest">الأقرب لموقعي (GPS)</option>
             <option value="default">ترتيب المشرف</option>
             <option value="name">الاسم: أبجدياً</option>
           </select>
@@ -205,13 +233,29 @@
     </div>
   </div>
 
-  <label class="open-now-filter"><input type="checkbox" id="openNowOnly" onchange="filterItems()"> مفتوح الآن فقط <small>حسب الدوام المسجّل بتوقيت سوريا؛ الجهات بلا دوام لا تظهر</small></label>
+  <div class="filters-stack">
+    <label class="open-now-filter"><input type="checkbox" id="openNowOnly" onchange="filterItems()"> مفتوح الآن فقط <small>حسب الدوام المسجّل بتوقيت سوريا؛ الجهات بلا دوام لا تظهر</small></label>
+    <div id="extraFiltersBar" class="filter-chips-bar" role="group" aria-label="فلاتر إضافية">
+      <button type="button" class="filter-chip" data-filter-chip="closedNow" aria-pressed="false" onclick="toggleFilterChip('closedNow')">مغلق الآن</button>
+      <button type="button" class="filter-chip" data-filter-chip="allday" aria-pressed="false" onclick="toggleFilterChip('allday')">24 ساعة</button>
+      <button type="button" class="filter-chip" data-filter-chip="friday" aria-pressed="false" onclick="toggleFilterChip('friday')">يفتح الجمعة</button>
+      <button type="button" class="filter-chip" data-filter-chip="dutyWeek" aria-pressed="false" onclick="toggleFilterChip('dutyWeek')">مناوبة هذا الأسبوع</button>
+      <button type="button" class="filter-chip" data-filter-chip="minRating" data-filter-value="4" aria-pressed="false" onclick="toggleFilterChip('minRating', 4)">★ 4 فأكثر</button>
+      <button type="button" class="filter-chip" data-filter-chip="minRating" data-filter-value="3" aria-pressed="false" onclick="toggleFilterChip('minRating', 3)">★ 3 فأكثر</button>
+      <button type="button" class="filter-chip" data-filter-chip="hasMap" aria-pressed="false" onclick="toggleFilterChip('hasMap')">على الخريطة</button>
+      <span id="dynamicSubtypeChips" class="filter-chips-bar"></span>
+      <button type="button" class="filter-reset-btn" id="btnResetFilters" onclick="resetAllExtraFilters()" hidden>مسح الفلاتر</button>
+    </div>
+  </div>
   <section id="submissionOutbox" class="outbox-panel" aria-live="polite" hidden></section>
+  <!-- DISCOVERY CAROUSELS (Top Rated / Open Now / Featured) -->
+  <section id="discoveryCarousels" class="discovery-carousels" aria-label="اكتشف في القدموس" hidden></section>
   <section id="categoryBrowser" aria-label="أقسام الدليل" tabindex="-1">
     <div id="categoryTiles">
       <section class="category-group" data-category-group="services" aria-labelledby="localCategoriesTitle">
         <h3 id="localCategoriesTitle">خدمات داخل القدموس</h3>
         <p>المحلات والخدمات اليومية، والتكاسي والموتورات داخل المنطقة.</p>
+        <div id="serviceHubFilter" class="hub-chips-bar" role="group" aria-label="تصنيف أقسام الخدمات"></div>
         <div id="serviceCategoryTiles" class="category-tiles"></div>
       </section>
       <section class="category-group" data-category-group="transport" aria-labelledby="transportCategoriesTitle">
@@ -224,6 +268,10 @@
   <div id="browseToolbar" class="browse-toolbar" hidden>
     <button type="button" class="btn-secondary" onclick="backToCategories()">→ كل الأقسام</button>
     <h2 id="browseStatus" tabindex="-1" aria-live="polite"></h2>
+    <div class="toolbar-view-actions">
+      <button type="button" class="btn-secondary" data-action="locate-user" onclick="activateNearestSort()">الأقرب</button>
+      <button type="button" class="btn-secondary" id="btnViewMap">خريطة</button>
+    </div>
   </div>
 
   <!-- SECTION: PINNED FAVORITES -->
@@ -562,6 +610,13 @@
         <span>القناة الرسمية على تلغرام</span>
       </a>
     </div>
+    <nav class="footer-info-links" aria-label="عن المنصة والسياسات">
+      <a href="about.html#about">من نحن</a>
+      <a href="about.html#contact">تواصل معنا</a>
+      <a href="about.html#terms">سياسة الاستخدام</a>
+      <a href="about.html#privacy">سياسة الخصوصية</a>
+      <a href="academic-guide.html">الدليل الأكاديمي</a>
+    </nav>
     <a href="admin.html" class="footer-admin-link" aria-label="لوحة تحكم المشرف">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span>دخول المشرف</span>
@@ -657,6 +712,182 @@
           </div>
         </div>
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING MOBILE BOTTOM NAVIGATION -->
+<nav id="bottomNav" class="bottom-nav" aria-label="التنقل السفلي">
+  <button type="button" class="bottom-nav-item" onclick="backToCategories(); window.scrollTo({top:0, behavior:'smooth'});">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button type="button" class="bottom-nav-item" onclick="openMapModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+    <span>الخريطة</span>
+  </button>
+  <button type="button" class="bottom-nav-item" onclick="openContributeModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>ساهم</span>
+  </button>
+  <button type="button" class="bottom-nav-item" onclick="document.getElementById('section-favorites')?.scrollIntoView({behavior:'smooth'}); if (!getLocalFavorites().length) showToast('اضغط أيقونة القلب على أي خدمة لحفظها في المفضلة.');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>المفضلة</span>
+  </button>
+  <button type="button" class="bottom-nav-item" onclick="openMoreModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>المزيد</span>
+  </button>
+</nav>
+
+<!-- PLACE DETAIL MODAL -->
+<div id="placeDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="placeDetailTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2 id="placeDetailTitle">تفاصيل المكان</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('placeDetailModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="placeDetailBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2>معاينة الصورة</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('lightboxModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <img id="lightboxImg" class="lightbox-img" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE MAP MODAL -->
+<div id="mapModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2 id="mapModalTitle">خريطة خدمات القدموس</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('mapModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="map-controls-bar">
+        <div class="map-layer-toggle" role="group" aria-label="نمط الخريطة">
+          <button type="button" class="filter-chip chip-active" data-map-layer="street" aria-pressed="true" onclick="setMapTileMode('street')">خريطة</button>
+          <button type="button" class="filter-chip" data-map-layer="satellite" aria-pressed="false" onclick="setMapTileMode('satellite')">قمر صناعي</button>
+        </div>
+        <button type="button" class="btn-secondary" data-action="locate-user" onclick="locateOnMap()">موقعي (GPS)</button>
+      </div>
+      <div id="mapCategoryChips" class="filter-chips-bar" role="group" aria-label="تصفية الخريطة حسب القسم"></div>
+      <p id="mapCountStatus" class="detail-muted"></p>
+      <div id="portalMapCanvas" class="portal-map-canvas"></div>
+      <div id="mapOfflineNotice" class="map-offline-notice" hidden>تعذّر تحميل الخريطة التفاعلية (ربما لا يوجد اتصال بالإنترنت). يمكنك تصفح المواقع وفتح الاتجاهات أدناه:</div>
+      <div id="mapFallbackList" class="map-fallback-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS & INITIATIVES MODAL -->
+<div id="eventsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2 id="eventsModalTitle">الفعاليات والمبادرات الطلابية</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('eventsModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="filter-chips-bar" role="group" aria-label="تصفية الفعاليات">
+        <button type="button" class="filter-chip chip-active" data-event-range="all" aria-pressed="true" onclick="renderEventsList('all')">الكل</button>
+        <button type="button" class="filter-chip" data-event-range="today" aria-pressed="false" onclick="renderEventsList('today')">اليوم</button>
+        <button type="button" class="filter-chip" data-event-range="week" aria-pressed="false" onclick="renderEventsList('week')">خلال أسبوع</button>
+        <button type="button" class="filter-chip" data-event-range="later" aria-pressed="false" onclick="renderEventsList('later')">لاحقاً</button>
+      </div>
+      <div id="eventsList" class="events-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIFIED CONTRIBUTE MODAL -->
+<div id="contributeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contributeModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2 id="contributeModalTitle">ساهم في تحديث الدليل</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('contributeModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="contribute-grid">
+        <button type="button" class="contribute-card" onclick="closeModal('contributeModal'); openModal('suggestModal');">
+          <strong>➕ اقترح مكاناً أو رقماً</strong>
+          <span>أضف مطعماً، صيدلية، طبيباً، أو وسيلة نقل جديدة للدليل.</span>
+        </button>
+        <button type="button" class="contribute-card" onclick="startReportSearchFlow()">
+          <strong>🚩 بلّغ عن رقم معطّل أو خطأ</strong>
+          <span>ابحث عن الجهة واضغط «بلّغ عن خطأ» لتحديث الرقم أو الدوام.</span>
+        </button>
+        <button type="button" class="contribute-card" onclick="closeModal('contributeModal'); openEventSuggestion();">
+          <strong>📅 اقترح فعالية أو مبادرة</strong>
+          <span>شارك نشاطاً أو مبادرة طلابية لنشرها في قسم الفعاليات.</span>
+        </button>
+        <button type="button" class="contribute-card" onclick="closeModal('contributeModal'); toggleSuggestionTracker();">
+          <strong>📋 متابعة اقتراحاتي</strong>
+          <span>راجع حالة الطلبات والمقترحات التي أرسلتها سابقاً.</span>
+        </button>
+        <button type="button" class="contribute-card" onclick="closeModal('contributeModal'); openModal('teamLinksModal');">
+          <strong>🔗 روابط الفريق والشكاوى</strong>
+          <span>استمارة الشكاوى، البريد الجامعي، Linktree وقناة التلغرام.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORE / SETTINGS MODAL -->
+<div id="moreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="moreModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-header-title"><h2 id="moreModalTitle">المزيد والإعدادات</h2></div>
+      <button type="button" class="modal-close-btn" onclick="closeModal('moreModal')" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="more-settings-row">
+        <strong>المظهر</strong>
+        <div class="more-settings-group">
+          <button type="button" class="filter-chip" data-theme-mode="auto" onclick="chooseThemeMode('auto')">تلقائي</button>
+          <button type="button" class="filter-chip" data-theme-mode="light" onclick="chooseThemeMode('light')">فاتح</button>
+          <button type="button" class="filter-chip" data-theme-mode="dark" onclick="chooseThemeMode('dark')">داكن</button>
+        </div>
+      </div>
+      <div class="more-settings-row">
+        <strong>حجم الخط</strong>
+        <div class="more-settings-group">
+          <button type="button" class="filter-chip" data-font-scale-option="normal" onclick="setFontScale('normal')">عادي</button>
+          <button type="button" class="filter-chip" data-font-scale-option="lg" onclick="setFontScale('lg')">كبير</button>
+          <button type="button" class="filter-chip" data-font-scale-option="xl" onclick="setFontScale('xl')">أكبر</button>
+        </div>
+      </div>
+      <div class="more-links-list">
+        <button type="button" class="btn-secondary" onclick="closeModal('moreModal'); openEventsModal();">الفعاليات والمبادرات</button>
+        <button type="button" class="btn-secondary" onclick="closeModal('moreModal'); openModal('teamLinksModal');">روابط الفريق التطوعي</button>
+        <button type="button" class="btn-secondary" onclick="sharePortalApp();">مشاركة رابط الدليل</button>
+        <a href="academic-guide.html" class="btn-secondary">الدليل الأكاديمي (القرار رقم ٢١)</a>
+        <a href="about.html#about" class="btn-secondary">من نحن</a>
+        <a href="about.html#contact" class="btn-secondary">تواصل معنا</a>
+        <a href="about.html#terms" class="btn-secondary">سياسة الاستخدام</a>
+        <a href="about.html#privacy" class="btn-secondary">سياسة الخصوصية</a>
+      </div>
     </div>
   </div>
 </div>
@@ -1287,6 +1518,7 @@
                     ${item.address ? `<div class="contact-note">📍 ${escapeHtml(item.address)}</div>` : ''}
                     ${item.note ? `<div class="contact-note">${escapeHtml(item.note)}</div>` : ''}
                     ${typeof contactDetailsHtml === 'function' ? contactDetailsHtml(item) : ''}
+                    ${typeof contactCardEnhancementsHtml === 'function' ? contactCardEnhancementsHtml(item) : ''}
                     ${confirmations}
                     ${createStarsHtml(item)}
                 </div>
@@ -1340,6 +1572,7 @@
                 ${addressEscaped ? `<div class="contact-note">📍 ${addressEscaped}</div>` : ''}
                 ${hoursEscaped ? `<div class="contact-note">🕒 ${hoursEscaped}</div>` : ''}
                 ${typeof contactDetailsHtml === 'function' ? contactDetailsHtml(item) : ''}
+                ${typeof contactCardEnhancementsHtml === 'function' ? contactCardEnhancementsHtml(item) : ''}
                 ${confirmations}
                 ${scheduleEscaped ? `
                     <div class="schedule-badge">
@@ -1385,10 +1618,20 @@
     }
 
     // --- SORT HELPER ---
+    function handleSortChange() {
+        const sortBy = document.getElementById('sortSelect').value;
+        if (sortBy === 'nearest' && typeof activateNearestSort === 'function') {
+            activateNearestSort();
+            return;
+        }
+        renderAll();
+    }
+
     function sortArray(items) {
         const sortBy = document.getElementById('sortSelect').value;
         const cloned = [...items];
         if (sortBy === 'rating') return sortByVisitorRating(items);
+        if (sortBy === 'nearest' && typeof sortByDistance === 'function') return sortByDistance(items);
         if (sortBy === 'name') {
             cloned.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
         }
@@ -1850,6 +2093,7 @@
         renderExtraServiceCategories(portalData, sortArray, createContactRow);
         decorateCardHeaders();
         enhancePublicDirectory();
+        if (typeof onDirectoryRendered === 'function') onDirectoryRendered();
         filterItems();
     }
 
@@ -1960,7 +2204,9 @@
         const secTransport = document.getElementById('section-transport');
 
         const openOnly = document.getElementById('openNowOnly').checked;
-        const browsing = !normalizedQuery && !selectedCategory && !openOnly;
+        const extraActive = typeof hasAnyExtraFilterActive === 'function' && hasAnyExtraFilterActive();
+        const dutyNames = typeof getDutyPharmacyNamesThisWeek === 'function' ? getDutyPharmacyNamesThisWeek() : new Set();
+        const browsing = !normalizedQuery && !selectedCategory && !openOnly && !extraActive;
         const showServices = !!normalizedQuery || currentTab === 'all' || currentTab === 'services';
         const showTransport = !!normalizedQuery || currentTab === 'all' || currentTab === 'transport';
         document.getElementById('categoryBrowser').hidden = !browsing;
@@ -2015,8 +2261,9 @@
             items.forEach(item => {
                 const searchStr = item.getAttribute('data-search') || '';
                 const normalizedSearch = normalizeArabic(searchStr);
+                const passesExtra = typeof cardPassesExtraFilters !== 'function' || cardPassesExtraFilters(item, dutyNames);
 
-                if ((!normalizedQuery || normalizedSearch.includes(normalizedQuery)) && (!openOnly || openHoursMatch(item))) {
+                if ((!normalizedQuery || normalizedSearch.includes(normalizedQuery)) && (!openOnly || openHoursMatch(item)) && passesExtra) {
                     item.style.display = 'flex';
                     visibleInCard++;
                 } else {
@@ -2024,14 +2271,15 @@
                 }
             });
 
-            card.style.display = visibleInCard > 0 && (hasQuery || selectedCategory === listId || (openOnly && !selectedCategory)) ? 'flex' : 'none';
+            card.style.display = visibleInCard > 0 && (hasQuery || selectedCategory === listId || ((openOnly || extraActive) && !selectedCategory)) ? 'flex' : 'none';
             if (card.style.display !== 'none') totalVisibleInActiveTab += visibleInCard;
         });
 
         if (!hasDutySchedule) dutySection.style.display = browsing && showServices ? 'block' : 'none';
         const favoriteItems = [...document.querySelectorAll('#list-favorites .contact-item')];
         favoriteItems.forEach(item => {
-            item.style.display = normalizeArabic(item.dataset.search).includes(normalizedQuery) && (!openOnly || openHoursMatch(item)) ? 'flex' : 'none';
+            const passesExtra = typeof cardPassesExtraFilters !== 'function' || cardPassesExtraFilters(item, dutyNames);
+            item.style.display = normalizeArabic(item.dataset.search).includes(normalizedQuery) && (!openOnly || openHoursMatch(item)) && passesExtra ? 'flex' : 'none';
         });
         const visibleFavorites = favoriteItems.filter(item => item.style.display !== 'none');
         const showFavorites = (normalizedQuery || browsing && currentTab === 'all') && visibleFavorites.length > 0;
@@ -2042,6 +2290,7 @@
         const emptyState = document.getElementById('emptyState');
         if (browsing) totalVisibleInActiveTab += [...document.querySelectorAll('.category-tile')].filter(tile => !tile.hidden).length;
         emptyState.style.display = totalVisibleInActiveTab === 0 ? 'block' : 'none';
+        if (typeof onDirectoryFiltered === 'function') onDirectoryFiltered({ browsing, normalizedQuery, openOnly, extraActive });
         if (totalVisibleInActiveTab === 0 && normalizedQuery && normalizedQuery.length >= 2) logEmptySearch(rawQuery);
     }
 
@@ -2256,6 +2505,12 @@
             closeModal('pharmacyModal');
             closeModal('universityModal');
             closeModal('teamLinksModal');
+            closeModal('placeDetailModal');
+            closeModal('lightboxModal');
+            closeModal('mapModal');
+            closeModal('eventsModal');
+            closeModal('contributeModal');
+            closeModal('moreModal');
         }
     });
 
@@ -2437,7 +2692,7 @@
     }
 
     // --- ASYNC DATA LOADING WITH SCHEMA VALIDATION ---
-    const APP_VERSION = 'v80';
+    const APP_VERSION = 'v81';
     async function loadData() {
         try {
             // Cache-busting query defeats GitHub Pages / CDN stale data.json after approval.
